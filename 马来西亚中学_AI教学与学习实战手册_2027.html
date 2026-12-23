@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>马来西亚中学 AI 辅助教与学完整使用手册 (2027 图文升级版)</title>
+  <style>
+    :root {
+      --teal-950: #06282a;
+      --teal-900: #0f3d3e;
+      --teal-800: #115e59;
+      --teal-600: #0d9488;
+      --teal-50: #f0fdfa;
+      --navy: #0f172a;
+      --blue: #2563eb;
+      --amber: #d97706;
+      --orange: #ea580c;
+      --red: #dc2626;
+      --green: #059669;
+      --text: #1e293b;
+      --muted: #475569;
+      --subtle: #64748b;
+      --border: #e2e8f0;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #e0f2fe 0%, #f1f5f9 42%, #f8fafc 100%);
+      color: var(--text);
+      line-height: 1.68;
+      font-size: 15px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ==================== HERO COVER ==================== */
+    .hero {
+      background: linear-gradient(135deg, #062426 0%, #0f3d3e 48%, #172554 100%);
+      color: #ffffff;
+      padding: 44px 28px 40px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 5px solid #f59e0b;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 32px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 920px) {
+      .hero-inner { grid-template-columns: 1fr; }
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(20, 184, 166, 0.18);
+      border: 1px solid rgba(94, 234, 212, 0.38);
+      color: #99f6e4;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+
+    .hero-pill.gold {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: rgba(252, 211, 77, 0.45);
+      color: #fde68a;
+    }
+
+    .hero h1 {
+      font-size: clamp(27px, 3.3vw, 40px);
+      font-weight: 800;
+      line-height: 1.22;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: #cbd5e1;
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .hero-btn:hover { transform: translateY(-1px); }
+
+    .hero-btn.primary {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.35);
+    }
+
+    .hero-btn.ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 12.6px;
+      color: #94a3b8;
+    }
+    .hero-meta strong { color: #e2e8f0; }
+
+    .hero-art-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid rgba(94, 234, 212, 0.35);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      background: #06282a;
+    }
+
+    .hero-art-wrap img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .hero-stat-float {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 8px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.2px;
+      color: #e2e8f0;
+    }
+
+    .hero-stat-float strong { color: #fbbf24; font-size: 14px; }
+
+    /* ==================== STICKY BAR ==================== */
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 95;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    .sticky-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .tab-btn {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--teal-50);
+      color: var(--teal-900);
+      border-color: var(--teal-600);
+    }
+
+    .tab-btn.active {
+      background: var(--teal-900);
+      color: #ffffff;
+      border-color: var(--teal-900);
+      box-shadow: 0 4px 10px rgba(15, 61, 62, 0.22);
+    }
+
+    /* ==================== MAIN CONTAINER ==================== */
+    .container {
+      max-width: 1200px;
+      margin: 26px auto 60px;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .preface-banner {
+      background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
+      border: 1px solid #99f6e4;
+      border-left: 6px solid var(--teal-800);
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 18px;
+      align-items: center;
+      box-shadow: 0 8px 24px rgba(15, 61, 62, 0.06);
+    }
+
+    .preface-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--teal-900), var(--teal-600));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 26px;
+      box-shadow: 0 8px 18px rgba(13, 148, 136, 0.25);
+    }
+
+    .chapter {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 30px 32px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.045);
+    }
+
+    .chapter.hidden { display: none; }
+
+    .chap-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #f1f5f9;
+    }
+
+    .chap-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0f3d3e, #0d9488);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(13, 148, 136, 0.22);
+    }
+
+    .chap-kicker {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--orange);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .chap-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    h3.sec-h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--teal-900);
+      margin: 24px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-left: 10px;
+      border-left: 4px solid var(--teal-600);
+    }
+
+    h3.sec-h3:first-of-type { margin-top: 4px; }
+
+    p.para {
+      margin-bottom: 14px;
+      color: var(--text);
+      text-align: justify;
+    }
+
+    /* ==================== DONUT + BAR DASHBOARD ==================== */
+    .survey-dashboard {
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin: 16px 0;
+    }
+
+    .donut-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 780px) {
+      .donut-row { grid-template-columns: 1fr; }
+    }
+
+    .donut-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+
+    .donut-svg { width: 72px; height: 72px; flex-shrink: 0; }
+
+    .donut-info .big-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .donut-info .d-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--teal-800);
+      margin-top: 2px;
+    }
+
+    .donut-info .d-sub {
+      font-size: 11.8px;
+      color: var(--subtle);
+    }
+
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .chart-col h4 {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 130px 1fr 52px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 12.8px;
+    }
+
+    .bar-label { text-align: right; color: var(--muted); font-weight: 600; }
+    .bar-track { background: #e2e8f0; height: 14px; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0f766e, #14b8a6); }
+    .bar-fill.orange { background: linear-gradient(90deg, #d97706, #f59e0b); }
+    .bar-fill.zero { width: 3px !important; background: #ef4444; }
+    .bar-val { font-weight: 800; color: var(--navy); }
+
+    /* ==================== KPM 4 PILLARS CARDS ==================== */
+    .pillars-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+
+    .pillar-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--teal-600);
+      border-radius: 12px;
+      padding: 15px 16px;
+    }
+
+    .pillar-box:nth-child(2) { border-top-color: #2563eb; }
+    .pillar-box:nth-child(3) { border-top-color: #7c3aed; }
+    .pillar-box:nth-child(4) { border-top-color: #ea580c; }
+
+    .pillar-box .p-icon {
+      font-size: 22px;
+      margin-bottom: 6px;
+      display: inline-block;
+    }
+
+    .pillar-box h4 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .pillar-box p {
+      font-size: 13.2px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 4px;
+    }
+
+    /* ==================== ILLUSTRATION BANNER + TRAFFIC LIGHTS ==================== */
+    .visual-banner {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin: 14px 0 16px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+      position: relative;
+    }
+
+    .visual-banner img {
+      width: 100%;
+      max-height: 250px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .traffic-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .traffic-3 { grid-template-columns: 1fr; }
+    }
+
+    .t-card {
+      border-radius: 14px;
+      padding: 18px 20px;
+      border: 1.5px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .t-red { background: linear-gradient(180deg, #fef2f2 0%, #ffffff 100%); border-color: #fca5a5; }
+    .t-amber { background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%); border-color: #fcd34d; }
+    .t-green { background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%); border-color: #6ee7b7; }
+
+    .t-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+    .t-red .t-badge { background: #dc2626; box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25); }
+    .t-amber .t-badge { background: #d97706; box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25); }
+    .t-green .t-badge { background: #059669; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25); }
+
+    .t-card h4 { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+    .t-card p { font-size: 13.6px; color: var(--text); margin-bottom: 6px; line-height: 1.55; }
+
+    /* ==================== CO-STAR PILLS ==================== */
+    .costar-bar {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+
+    @media (max-width: 780px) {
+      .costar-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .costar-item {
+      background: linear-gradient(135deg, #f8fafc, #f0fdfa);
+      border: 1px solid #99f6e4;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .costar-letter {
+      display: inline-flex;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--teal-900);
+      color: #5eead4;
+      font-weight: 800;
+      font-size: 15px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+
+    .costar-item div { font-size: 12px; font-weight: 700; color: var(--navy); }
+    .costar-item span { font-size: 11px; color: var(--subtle); }
+
+    /* ==================== PROMPT STUDIO CARDS ==================== */
+    .prompt-card {
+      background: #0f172a;
+      color: #f1f5f9;
+      border-radius: 13px;
+      overflow: hidden;
+      margin: 14px 0;
+      border: 1px solid #334155;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+    }
+
+    .prompt-top {
+      background: linear-gradient(90deg, #1e293b 0%, #0f3d3e 100%);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #334155;
+    }
+
+    .prompt-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .dot.r { background: #fb7185; }
+    .dot.y { background: #fbbf24; }
+    .dot.g { background: #34d399; }
+
+    .prompt-title {
+      font-size: 13.8px;
+      font-weight: 700;
+      color: #5eead4;
+      margin-left: 6px;
+    }
+
+    .copy-btn {
+      background: linear-gradient(135deg, #14b8a6, #0d9488);
+      color: #ffffff;
+      border: none;
+      padding: 5px 13px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      transition: filter 0.15s ease;
+    }
+
+    .copy-btn:hover { filter: brightness(1.1); }
+
+    .prompt-body {
+      padding: 14px 18px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      color: #e2e8f0;
+      font-family: "Consolas", "Microsoft YaHei", monospace;
+    }
+
+    /* ==================== BENTO CARDS & TABLES ==================== */
+    .bento-5 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .bento-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      position: relative;
+      transition: transform 0.15s ease;
+    }
+
+    .bento-num {
+      font-size: 26px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #0d9488, #2563eb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .bento-card h4 {
+      font-size: 14.8px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .bento-card p {
+      font-size: 13.2px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* 5-Step Student Journey */
+    .journey-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin: 14px 0 20px;
+    }
+
+    @media (max-width: 900px) {
+      .journey-5 { grid-template-columns: 1fr; }
+    }
+
+    .j-card {
+      background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+      border: 1.5px solid #99f6e4;
+      border-radius: 13px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .j-char {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal-900), var(--teal-600));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      box-shadow: 0 6px 14px rgba(13, 148, 136, 0.25);
+    }
+
+    .j-card h4 { font-size: 14.5px; font-weight: 800; color: var(--navy); margin-bottom: 5px; }
+    .j-card p { font-size: 12.6px; color: var(--muted); line-height: 1.5; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: 12px 0; border-radius: 10px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 13.6px; }
+    th, td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+    th { background: var(--teal-900); color: #ffffff; font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: #f8fafc; }
+
+    /* Callouts */
+    .callout {
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin: 14px 0;
+      font-size: 13.8px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .callout-icon { font-size: 22px; line-height: 1.2; flex-shrink: 0; }
+    .callout-teal { background: #f0fdfa; border: 1px solid #99f6e4; color: #134e4a; }
+    .callout-blue { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; }
+    .callout-amber { background: #fffbeb; border: 1px solid #fde68a; color: #78350f; }
+    .callout-red { background: #fef2f2; border: 1px solid #fecaca; color: #7f1d1d; }
+
+    /* Tear-off Declaration Form */
+    .form-box {
+      border: 2px dashed #0d9488;
+      border-radius: 14px;
+      padding: 20px 24px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      margin: 14px 0;
+    }
+    .form-row { margin-bottom: 10px; font-size: 13.8px; }
+    .line-blank { display: inline-block; border-bottom: 1px solid #475569; min-width: 130px; height: 18px; }
+
+    .ref-list { padding-left: 20px; font-size: 13.2px; color: var(--muted); }
+    .ref-list li { margin-bottom: 8px; word-break: break-all; }
+    .ref-list a { color: var(--blue); text-decoration: none; font-weight: 600; }
+    .ref-list a:hover { text-decoration: underline; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--teal-900);
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.28);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--subtle);
+      padding: 18px 24px 44px;
+    }
+
+    /* Print */
+    @page { size: A4; margin: 12mm 13mm; }
+    @media print {
+      body { background: #ffffff; font-size: 10pt; }
+      .sticky-bar, .copy-btn, .hero-actions, .toast { display: none !important; }
+      .hero { padding: 20px 22px; border-radius: 10px; margin-bottom: 14px; }
+      .hero-inner { grid-template-columns: 1.25fr 0.75fr; gap: 18px; }
+      .container { margin: 0; padding: 0; max-width: 100%; gap: 14px; }
+      .chapter { display: block !important; box-shadow: none; padding: 16px 18px; }
+      .prompt-card { background: #f8fafc !important; border: 1px solid #cbd5e1 !important; box-shadow: none; }
+      .prompt-top { background: #e2e8f0 !important; border-bottom: 1px solid #cbd5e1 !important; }
+      .prompt-title { color: #0f3d3e !important; }
+      .prompt-body { color: #1e293b !important; }
+      .prompt-card, .callout, .form-box, .survey-dashboard, .t-card, .bento-card, .j-card, tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HERO COVER ==================== -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="pill-row">
+          <span class="hero-pill">🇲🇾 适用独中 (UEC) · 华中 (SMJK) · 国中 (SMK)</span>
+          <span class="hero-pill gold">📜 依据 SPI KPM Bil. 2 Tahun 2026</span>
+        </div>
+        <h1>马来西亚中学 AI 辅助教与学<br>完整使用手册</h1>
+        <p class="hero-sub">
+          教师备课评量实务 × 学生自主学习规范 × 家校协同引导双轨方案
+        </p>
+        <div class="hero-actions">
+          <button class="hero-btn primary" onclick="printAll()">🖨️ 一键打印 / 导出 A4 PDF 手册</button>
+          <a class="hero-btn ghost" href="poster.html" target="_blank" rel="noopener">🖼️ 打开 1 页式《教室墙贴 A4 海报》</a>
+        </div>
+        <div class="hero-meta">
+          <span><strong>版本：</strong>2026 / 2027 校本图文正式版</span>
+          <span><strong>衔接蓝图：</strong>RPM 2026–2035 · AI Temu AI (DELIMa 3.0)</span>
+          <span><strong>对象：</strong>行政、教师、中学生及家长</span>
+        </div>
+      </div>
+
+      <div class="hero-art-wrap">
+        <img src="assets/hero_ai_education.jpg" alt="AI 赋能思维与教育插画" />
+        <div class="hero-stat-float">
+          <span>🧠 <strong>大脑掌舵 · AI 护航</strong></span>
+          <span>调研真相：<strong>0%</strong> 靠照抄提高考分</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== STICKY FILTER BAR ==================== -->
+  <nav class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="nav-tabs">
+        <button class="tab-btn active" onclick="filterChap('all', this)">📖 完整图文手册</button>
+        <button class="tab-btn" onclick="filterChap('ch1', this)">🚦 第1章 政策与红绿灯</button>
+        <button class="tab-btn" onclick="filterChap('ch2', this)">👨‍🏫 第2章 教师备课框架</button>
+        <button class="tab-btn" onclick="filterChap('ch3', this)">🔍 第3章 识别与抗代写</button>
+        <button class="tab-btn" onclick="filterChap('ch4', this)">🤝 第4章 诚信与家校</button>
+        <button class="tab-btn" onclick="filterChap('ch5', this)">🎒 第5章 学生五步法</button>
+        <button class="tab-btn" onclick="filterChap('ch6', this)">🛡️ 第6章 核查与隐私</button>
+        <button class="tab-btn" onclick="filterChap('ch7', this)">📎 第7章 声明表与依据</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- PREFACE -->
+    <div class="preface-banner" id="preface">
+      <div class="preface-icon">🧭</div>
+      <div>
+        <strong style="color:var(--teal-900); font-size:15.5px;">编订缘起与核心立场：让 AI 成为“思维脚手架”，而非“代写机器”</strong>
+        <p style="font-size:14px; color:var(--muted); margin-top:4px;">
+          根据《星洲日报·大都会·学海》（2026年12月23日）针对马来西亚 16–18 岁中学生的专题调研，超过九成学生日常会偶尔或有时依赖 AI，但<strong>零人（0%）认为单纯使用 AI 能直接提高考试成绩</strong>。结合马来西亚教育部《第2号专业通令：人工智能素养指南》（SPI KPM Bil. 2 Tahun 2026），本手册提供一套可视化、可直接落地的校园双轨规范。
+        </p>
+      </div>
+    </div>
+
+    <!-- ==================== 第 1 章 ==================== -->
+    <section class="chapter" id="ch1">
+      <div class="chap-head">
+        <div class="chap-icon">🚦</div>
+        <div>
+          <div class="chap-kicker">第一部分 · 政策基准与校园共识</div>
+          <h2 class="chap-title">第 1 章　政策基准、本土现况与校园“红绿灯”规范</h2>
+        </div>
+      </div>
+
+      <h3 class="sec-h3">1.1 马来西亚中学生 AI 使用现况可视化（N = 35，16–18 岁）</h3>
+      <div class="survey-dashboard">
+        <!-- 3 Visual SVG Donut Ring Cards -->
+        <div class="donut-row">
+          <div class="donut-card">
+            <svg class="donut-svg" viewBox="0 0 36 36">
+              <circle cx="18" cy="18" r="15.5" fill="none" stroke="#e2e8f0" stroke-width="3.8"></circle>
+              <circle cx="18" cy="18" r="15.5" fill="none" stroke="#d97706" stroke-width="3.8" stroke-dasharray="89 100" stroke-linecap="round" transform="rotate(-90 18 18)"></circle>
+              <text x="18" y="20.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#0f172a">91.4%</text>
+            </svg>
+            <div class="donut-info">
+              <div class="big-num">91.4%</div>
+              <div class="d-title">日常接触并依赖 AI</div>
+              <div class="d-sub">71.4% 偶尔依赖 + 20% 有时依赖</div>
+            </div>
+          </div>
+
+          <div class="donut-card">
+            <svg class="donut-svg" viewBox="0 0 36 36">
+              <circle cx="18" cy="18" r="15.5" fill="none" stroke="#e2e8f0" stroke-width="3.8"></circle>
+              <circle cx="18" cy="18" r="15.5" fill="none" stroke="#0d9488" stroke-width="3.8" stroke-dasharray="86 100" stroke-linecap="round" transform="rotate(-90 18 18)"></circle>
+              <text x="18" y="20.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#0f172a">88.6%</text>
+            </svg>
+            <div class="donut-info">
+              <div class="big-num">88.6%</div>
+              <div class="d-title">参考修改或理解后自写</div>
+              <div class="d-sub">直接盲目照抄仅占 2.86%</div>
+            </div>
+          </div>
+
+          <div class="donut-card">
+            <svg class="donut-svg" viewBox="0 0 36 36">
+              <circle cx="18" cy="18" r="15.5" fill="none" stroke="#fee2e2" stroke-width="3.8"></circle>
+              <circle cx="18" cy="18" r="15.5" fill="none" stroke="#dc2626" stroke-width="3.8" stroke-dasharray="2 100" stroke-linecap="round" transform="rotate(-90 18 18)"></circle>
+              <text x="18" y="20.5" text-anchor="middle" font-size="8" font-weight="800" fill="#dc2626">0%</text>
+            </svg>
+            <div class="donut-info">
+              <div class="big-num" style="color:#dc2626;">0.0%</div>
+              <div class="d-title">认为 AI 能直接提分</div>
+              <div class="d-sub">工具无法替代大脑消化与闭卷输出</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-grid">
+          <div class="chart-col">
+            <h4>📊 学生使用 AI 时的具体做法</h4>
+            <div class="bar-row"><span class="bar-label">参考答案并修改</span><div class="bar-track"><div class="bar-fill" style="width:54.3%"></div></div><span class="bar-val">54.3%</span></div>
+            <div class="bar-row"><span class="bar-label">看解答后再自己完成</span><div class="bar-track"><div class="bar-fill" style="width:34.3%"></div></div><span class="bar-val">34.3%</span></div>
+            <div class="bar-row"><span class="bar-label">只当提示工具</span><div class="bar-track"><div class="bar-fill" style="width:8.6%"></div></div><span class="bar-val">8.6%</span></div>
+            <div class="bar-row"><span class="bar-label">直接照抄答案</span><div class="bar-track"><div class="bar-fill orange" style="width:2.9%"></div></div><span class="bar-val">2.9%</span></div>
+          </div>
+          <div class="chart-col">
+            <h4>💡 学生感知的学习助益</h4>
+            <div class="bar-row"><span class="bar-label">认为节省时间</span><div class="bar-track"><div class="bar-fill" style="width:51.4%"></div></div><span class="bar-val">51.4%</span></div>
+            <div class="bar-row"><span class="bar-label">更易理解课题</span><div class="bar-track"><div class="bar-fill" style="width:45.7%"></div></div><span class="bar-val">45.7%</span></div>
+            <div class="bar-row"><span class="bar-label">完全不依赖 AI</span><div class="bar-track"><div class="bar-fill orange" style="width:8.6%"></div></div><span class="bar-val">8.6%</span></div>
+            <div class="bar-row"><span class="bar-label">直接提高考试成绩</span><div class="bar-track"><div class="bar-fill zero"></div></div><span class="bar-val">0.0%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sec-h3">1.2 对接 KPM 2026 四大 AI 素养支柱（SPI KPM Bil. 2 Tahun 2026）</h3>
+      <div class="pillars-4">
+        <div class="pillar-box">
+          <span class="p-icon">🏛️</span>
+          <h4>1. AI 治理 (Tadbir Urus)</h4>
+          <p><strong>校方：</strong>制定校本守则，优先核准 DELIMa 3.0 等安全平台。</p>
+          <p><strong>师生：</strong>教师每项作业明确标注红/黄/绿灯；学生严格守规。</p>
+        </div>
+        <div class="pillar-box">
+          <span class="p-icon">🎓</span>
+          <h4>2. 教学与学习 (PdP)</h4>
+          <p><strong>校方：</strong>推动跨科分享与过程性评量（PBD / 校本评量）。</p>
+          <p><strong>师生：</strong>教师保住核心评改权；学生把 AI 当启发私教。</p>
+        </div>
+        <div class="pillar-box">
+          <span class="p-icon">🚀</span>
+          <h4>3. 终身学习 (PSH)</h4>
+          <p><strong>校方：</strong>定期举办校内 LADAP / PLC 教师 AI 实作工作坊。</p>
+          <p><strong>师生：</strong>持续精进提示词、防幻觉甄别与自主探究力。</p>
+        </div>
+        <div class="pillar-box">
+          <span class="p-icon">🛡️</span>
+          <h4>4. AI 伦理 (Etika AI)</h4>
+          <p><strong>校方：</strong>强化网安宣导，零容忍严防恶意换脸（Deepfake）。</p>
+          <p><strong>师生：</strong>严守学生数据隐私（PDPA），诚实声明 AI 辅助范围。</p>
+        </div>
+      </div>
+
+      <h3 class="sec-h3">1.3 校园作业“红绿灯”三色分级制度（全校统一视觉标识）</h3>
+      <div class="visual-banner">
+        <img src="assets/traffic_lights_visual.jpg" alt="校园 AI 红绿灯三色视觉标识" />
+      </div>
+
+      <div class="traffic-3">
+        <div class="t-card t-red">
+          <span class="t-badge">🔴 红灯 · 禁止 AI</span>
+          <h4>全程凭大脑独立完成</h4>
+          <p><strong>适用场景：</strong>随堂测验、UEC / SPM 模拟考、基础听写演算、纯手绘技法练习。</p>
+          <p><strong>操作边界：</strong>严禁开启任何生成式 AI、拍照解题或智能改写工具。</p>
+          <p><strong>声明要求：</strong>无需声明；违者按考纪或学术不端严肃处理。</p>
+        </div>
+
+        <div class="t-card t-amber">
+          <span class="t-badge">🟡 黄灯 · 有限辅助</span>
+          <h4>AI 仅当“字典与私教”</h4>
+          <p><strong>适用场景：</strong>常规三语作文、数理课后习题、历史/科学简答题、美术构思阶段。</p>
+          <p><strong>操作边界：</strong>仅限查概念、找灵感、看例题拆解或语法体检；<strong>严禁直接生成成品提交</strong>。</p>
+          <p><strong>声明要求：</strong>必须在作业末页填写简短《AI 使用声明表》。</p>
+        </div>
+
+        <div class="t-card t-green">
+          <span class="t-badge">🟢 绿灯 · 鼓励协作</span>
+          <h4>人机深度共创高阶项目</h4>
+          <p><strong>适用场景：</strong>跨学科专题探究（PBL）、辩论备赛、编程网页调试、多媒体设计。</p>
+          <p><strong>操作边界：</strong>允许深度协作，但须附上初稿、关键提示词记录与个人批判反思。</p>
+          <p><strong>声明要求：</strong>须附完整过程记录与《AI 使用声明表》，并接受口头微答辩。</p>
+        </div>
+      </div>
+
+      <div class="callout callout-blue">
+        <span class="callout-icon">📢</span>
+        <div>
+          <strong>教师布置作业三语一句话标注模板（可直接复制至白板 / Google Classroom / Notion）：</strong><br>
+          • <strong>华语：</strong>本作业为【🟡 黄灯：有限辅助】——请先独立完成初稿，仅允许使用 AI 检查语法或解释概念，末页须附《AI 使用声明》。<br>
+          • <strong>BM：</strong>Tugasan ini ialah [🟡 Lampu Kuning: Bantuan Terhad] — Siapkan draf sendiri dahulu; AI hanya untuk semakan bahasa/konsep &amp; wajib lampirkan Borang Pengisytiharan AI.<br>
+          • <strong>EN：</strong>This task is [🟡 Yellow Light: Limited AI] — Complete your own draft first; AI allowed for concept/grammar check only with AI Declaration attached.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第 2 章 ==================== -->
+    <section class="chapter" id="ch2">
+      <div class="chap-head">
+        <div class="chap-icon">👨‍🏫</div>
+        <div>
+          <div class="chap-kicker">第二部分 · 教师实务手册</div>
+          <h2 class="chap-title">第 2 章　教师篇：AI 赋能 UEC / KSSM / SPM 备课与课堂教学</h2>
+        </div>
+      </div>
+
+      <h3 class="sec-h3">2.1 教师使用 AI 的黄金边界：减负增效，但不让渡专业判断</h3>
+      <div class="traffic-3" style="grid-template-columns: 1fr 1fr;">
+        <div class="t-card t-green">
+          <span class="t-badge">✅ 高价值适用场景</span>
+          <p>• 依据独中课纲或 DSKP 起草<strong>高 / 中 / 基础三档分层练习题</strong>；</p>
+          <p>• 将复杂科学/经济概念改写为<strong>华语、国语（BM）、英语三语对照讲义</strong>；</p>
+          <p>• 用 <strong>NotebookLM</strong> 上传课本 PDF 生成零超纲小测与高阶思维（KBAT）讨论题。</p>
+        </div>
+        <div class="t-card t-red">
+          <span class="t-badge">🚫 严格禁止红线场景</span>
+          <p>• 严禁将<strong>学生真实姓名、MyKad 身份证号、考号或完整成绩表</strong>贴至公开 AI；</p>
+          <p>• 严禁直接让 AI 给出期末总评分数而不经教师人工复核；</p>
+          <p>• 严禁照搬未经核对的马来西亚历史史实或本地法规条文。</p>
+        </div>
+      </div>
+
+      <h3 class="sec-h3">2.2 教师专用结构化提问框架（CO-STAR + 防幻觉课纲自检）</h3>
+      <div class="costar-bar">
+        <div class="costar-item"><div class="costar-letter">C</div><div>Context 情境</div><span>大马课纲与班情</span></div>
+        <div class="costar-item"><div class="costar-letter">O</div><div>Objective 目标</div><span>具体产出任务</span></div>
+        <div class="costar-item"><div class="costar-letter">S</div><div>Style 风格</div><span>学术/生活化教学</span></div>
+        <div class="costar-item"><div class="costar-letter">T</div><div>Tone 语气</div><span>温和启发引导</span></div>
+        <div class="costar-item"><div class="costar-letter">A</div><div>Audience 受众</div><span>学生年级与程度</span></div>
+        <div class="costar-item"><div class="costar-letter">R</div><div>Response 格式</div><span>表格/三语/评分点</span></div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-top">
+          <div class="prompt-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="prompt-title">范例一：中学科学 / 数学分层练习设计（附三语术语与防幻觉约束）</span></div>
+          <button class="copy-btn" onclick="copyText(this)">📋 一键复制</button>
+        </div>
+        <div class="prompt-body">【角色与情境】你是熟悉马来西亚中学（独中 UEC / 国中 KSSM）课纲的资深理科教师，任教对象为中四/高一程度不一的班级。
+【目标】围绕“化学键（Ikatan Kimia / Chemical Bonds）”设计 6 道渐进式练习题：2 道基础巩固、2 道中阶应用、2 道符合 SPM / 统考格式的 KBAT 高阶情境题。
+【格式与语言】以华语为主，关键科学术语同步标注国语（BM）与英语对照；每题附评分要点（Skema Pemarkahan）及学生常见误区提示。
+【自检规则】严格依据马来西亚中学课本定义出题；若对某项本地实验标准不确定，请明确标注“需教师核对课本”，切勿自行编造数据。</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-top">
+          <div class="prompt-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="prompt-title">范例二：华文 / 国语（BM）/ 英语作文诊断支架（匿名批改辅助）</span></div>
+          <button class="copy-btn" onclick="copyText(this)">📋 一键复制</button>
+        </div>
+        <div class="prompt-body">【角色】你是拥有 15 年经验的马来西亚中学（UEC / SPM）语文批改导师。
+【任务】请阅读下方已匿名化处理的学生作文草稿，不要直接帮学生重写全文，而是输出一份“修改诊断单”：
+1. 列出 2 个值得肯定的优点（具体定位到原句）；
+2. 指出 3 处最影响得分的逻辑或语法问题，并给出“启发式修改提问”引导学生自行重写；
+3. 提供 5 个贴合马来西亚本土生活语境的进阶词汇、谚语或成语（Peribahasa / Idioms）替换建议。
+
+【粘贴已去除姓名的学生作文草稿】</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-top">
+          <div class="prompt-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="prompt-title">范例三：NotebookLM 紧扣学校课本 PDF 零超纲出题与评分标准</span></div>
+          <button class="copy-btn" onclick="copyText(this)">📋 一键复制</button>
+        </div>
+        <div class="prompt-body">（先将本校课本章节 PDF 或复习讲义上传至 Google NotebookLM，再输入：）
+请严格仅依据我上传的课本文件（禁止引入文件以外的超纲术语），设计一份 30 分钟随堂小测：
+1. 概念辨析选择题 5 题（每题注明出自上传文件的哪一页/哪一节，并解析错误选项为何是常见陷阱）；
+2. 情境简答题 2 题（结合马来西亚日常生活实例提问）；
+3. 附完整标准答案与逐点给分标准（Marking Scheme）。</div>
+      </div>
+
+      <div class="callout callout-teal">
+        <span class="callout-icon">🔐</span>
+        <div>
+          <strong>数据隐私“去识别化三步”（依据 KPM AI 伦理准则 &amp; 马来西亚 PDPA）：</strong><br>
+          向 AI 输入学生作业或数据前，务必：① 删除学生真实姓名与学号（改用“学生 A”代称）；② 移除身份证号（MyKad）及联络资料；③ 优先使用校方管理账号或 KPM DELIMa 3.0 授权平台。
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第 3 章 ==================== -->
+    <section class="chapter" id="ch3">
+      <div class="chap-head">
+        <div class="chap-icon">🔍</div>
+        <div>
+          <div class="chap-kicker">第二部分 · 教师实务手册</div>
+          <h2 class="chap-title">第 3 章　教师篇：识别“AI 加工”与抗抄袭过程性评量设计</h2>
+        </div>
+      </div>
+
+      <div class="callout callout-amber">
+        <span class="callout-icon">⚠️</span>
+        <div>
+          <strong>切勿迷信第三方“AI 检测软件百分比”！</strong><br>
+          国际教育研究已证实，AI 检测器对非英语母语或句式规范的学生极易误判。结合《星洲日报·学海》受访教师张文豪的实务观察，教师应从以下<strong>四大客观教学迹象</strong>综合核查并温和辅导：
+        </div>
+      </div>
+
+      <h3 class="sec-h3">3.1 识别“AI 过度加工”作业的四大教学迹象</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:20%">观察维度</th>
+              <th style="width:42%">典型“AI 过度加工”异常特征</th>
+              <th style="width:38%">教师核查与正向跟进方式</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>📈 1. 能力落差异常</strong></td>
+              <td>作业成品远超该生平时课堂测验、随堂小练或过往作品的语言与逻辑水准。</td>
+              <td>对照该生近两次课堂手写记录，确认进步是否具备合理连续性。</td>
+            </tr>
+            <tr>
+              <td><strong>💬 2. 构思解释断层</strong></td>
+              <td>面对面追问时，无法清楚说明立意来源、解题关键步或艺术/论证选择理由。</td>
+              <td>进行 1–2 分钟“口头微答辩”：请学生合上作业，用自己的话复述核心观点。</td>
+            </tr>
+            <tr>
+              <td><strong>📝 3. 缺乏过程痕迹</strong></td>
+              <td>提交物没有任何草图、大纲、修改划痕或草稿版本，直接呈现“一步到位”成品。</td>
+              <td>要求补交手写草稿、思维导图或云端文档（Google Docs）版本历史记录。</td>
+            </tr>
+            <tr>
+              <td><strong>🤖 4. 机械化完美感</strong></td>
+              <td>行文过度工整对称、用词官腔化，缺乏个人笔触、情感温度与本地细节。</td>
+              <td>引导学生指出文中“最能代表自己观点”的句子，要求结合亲身经历改写。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sec-h3">3.2 抗 AI 代写的作业重构五法（从源头让“无脑复制粘贴”失效）</h3>
+      <div class="bento-5">
+        <div class="bento-card">
+          <div class="bento-num">01</div>
+          <h4>🗂️ 过程留痕法</h4>
+          <p><strong>Process Portfolio：</strong>草图/手写大纲占 25% + 修改记录与 AI 反思占 25% + 成品占 50%。只交成品最高仅得一半分。</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-num">02</div>
+          <h4>📍 本土情境绑定</h4>
+          <p><strong>Local Anchoring：</strong>锚定 AI 无法编造的本校食堂访谈、亚罗士打社区观察或本周实验室真实误差数据。</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-num">03</div>
+          <h4>🎙️ 口头微答辩法</h4>
+          <p><strong>Mini-Viva：</strong>提交专题后随机抽问 2 分钟：“你为什么这样改？”能否当场讲通直接决定个人理解分。</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-num">04</div>
+          <h4>⏱️ 课堂限时实作</h4>
+          <p><strong>In-Class Synthesis：</strong>允许课前用 AI 搜资料整理一页手写笔记，最终论述安排在课堂 30 分钟内脱机完成。</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-num">05</div>
+          <h4>⚖️ 人机对比批判</h4>
+          <p><strong>Critique the AI：</strong>老师先给一段含错/平庸 AI 范文，让学生当“审稿人”揪出 3 处漏洞并亲手改写升级。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第 4 章 ==================== -->
+    <section class="chapter" id="ch4">
+      <div class="chap-head">
+        <div class="chap-icon">🤝</div>
+        <div>
+          <div class="chap-kicker">第二部分 · 教师实务手册</div>
+          <h2 class="chap-title">第 4 章　教师篇：学术诚信、版权意识与家校协同沟通</h2>
+        </div>
+      </div>
+
+      <h3 class="sec-h3">4.1 开学 15 分钟与学生达成的三项诚信明文约定</h3>
+      <div class="traffic-3">
+        <div class="t-card t-amber">
+          <h4>📖 1. 区分“参考”与“窃用”</h4>
+          <p>用 AI 获取写作角度、资料线索或例题解析属于合法学习辅助；将 AI 生成图文或代码冒充 100% 原创则属学术不端。</p>
+        </div>
+        <div class="t-card t-green">
+          <h4>✍️ 2. 坦诚声明受鼓励</h4>
+          <p>凡在黄灯/绿灯作业使用 AI，均须附上简短声明。<strong>学校鼓励诚实申报，唯有隐瞒代写才受处分。</strong></p>
+        </div>
+        <div class="t-card t-red">
+          <h4>🚫 3. 严守肖像权与尊严</h4>
+          <p>严禁上传同学、师长照片或声音至 AI 进行恶搞、换脸（Deepfake）或合成不当内容，触红线者严肃介入辅导。</p>
+        </div>
+      </div>
+
+      <h3 class="sec-h3">4.2 家校协同（PIBG）：回应家长关切的四大居家引导要点</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:28%">家长常见担忧（源自《学海》访谈）</th>
+              <th>学校建议的居家协同做法（家长无需懂技术也能轻松执行）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>😟 担心孩子直接抄答案</strong></td>
+              <td>把居家“检查答案对不对”改为<strong>“听孩子讲题 1 分钟”</strong>：让孩子关掉屏幕，用自己的话解释解题思路，讲得明白才算真懂。</td>
+            </tr>
+            <tr>
+              <td><strong>🤥 担心伪信息与价值观偏差</strong></td>
+              <td>鼓励在客厅或开放书房使用设备；引导优先对照学校课本、NotebookLM 课本库、DELIMa 3.0 与 Cikgu ILMU，遇争议观点与父母讨论。</td>
+            </tr>
+            <tr>
+              <td><strong>📉 担心失去思考耐心与韧性</strong></td>
+              <td>家庭约定<strong>“先独立思考 15 分钟”</strong>原则：遇到难题先翻课本、列草稿，确实卡关才带草稿向 AI 索取“分步提示”。</td>
+            </tr>
+            <tr>
+              <td><strong>❓ 不清楚学校允许尺度</strong></td>
+              <td>请家长留意作业本或任务单上的<strong>“红 / 黄 / 绿灯”标签</strong>，与校方保持同一标准，避免家校规则冲突。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== 第 5 章 ==================== -->
+    <section class="chapter" id="ch5">
+      <div class="chap-head">
+        <div class="chap-icon">🎒</div>
+        <div>
+          <div class="chap-kicker">第三部分 · 学生自主学习手册</div>
+          <h2 class="chap-title">第 5 章　学生篇：高效学习五步法与各科专属提示词库</h2>
+        </div>
+      </div>
+
+      <p class="para">
+        为什么<strong>“照抄 AI 答案”反而会拉低考试成绩</strong>？因为 UEC 统考、SPM 与校内大考都是闭卷独立作答！当你把思考外包给 AI，大脑跳过了“提取知识 — 试错 — 纠偏”的神经强化过程，平时作业看似完美，一进考场却大脑空白。受访优秀同学刘珈希、梁铠严与郑海莉的共同秘诀是：<strong>先有自己的想法，把 AI 当核对盲点的陪练，最后一定关掉屏幕用自己的话重写！</strong>
+      </p>
+
+      <h3 class="sec-h3">5.1 中学生高效用 AI 五步法（思 — 问 — 辨 — 改 — 述）</h3>
+      <div class="visual-banner" style="background:#ffffff;">
+        <img src="assets/five_steps_journey.jpg" alt="中学生高效用 AI 五步思考路线图" style="max-height:230px;" />
+      </div>
+
+      <div class="journey-5">
+        <div class="j-card">
+          <div class="j-char">思</div>
+          <h4>1. 先独立思考</h4>
+          <p>先动脑 10–15 分钟写草稿或作文提纲，脑中先有锚点，绝不空手问 AI。</p>
+        </div>
+        <div class="j-card">
+          <div class="j-char">问</div>
+          <h4>2. 要思路提示</h4>
+          <p>让 AI 当苏格拉底私教，只给下一步小提示与公式，不直接吐出完整解答。</p>
+        </div>
+        <div class="j-card">
+          <div class="j-char">辨</div>
+          <h4>3. 核查防幻觉</h4>
+          <p>对照独中 / KSSM 课本核实定义、公式与年份，警惕 AI 胡编假信息。</p>
+        </div>
+        <div class="j-card">
+          <div class="j-char">改</div>
+          <h4>4. 关屏去机械味</h4>
+          <p>关掉 AI 窗口，结合自己的生活经验与课堂例子自然重写，真正属于你。</p>
+        </div>
+        <div class="j-card">
+          <div class="j-char">述</div>
+          <h4>5. 费曼复述自测</h4>
+          <p>合上笔记，能在 1 分钟内向同学讲清解题或论证逻辑，才算彻底掌握！</p>
+        </div>
+      </div>
+
+      <h3 class="sec-h3">5.2 中学生专属高质量“防代写”提示词库（一键复制套用）</h3>
+
+      <div class="prompt-card">
+        <div class="prompt-top">
+          <div class="prompt-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="prompt-title">🧮 场景一：数理难题“苏格拉底式”分步引导（数学 / Add Math / 物理 / 化学 / 会计）</span></div>
+          <button class="copy-btn" onclick="copyText(this)">📋 一键复制</button>
+        </div>
+        <div class="prompt-body">我正在准备马来西亚中学（UEC 统考 / SPM），遇到这道题卡住了：[粘贴题目或上传题目图]。
+我目前的思路/算到的步骤是：[写下你做到哪一步，哪怕只有一行]。
+请不要直接给我最终答案！请先指出我卡住的地方涉及哪个课本概念，只给我“下一步的小提示”并反问我，等我算出来回复你后，再继续引导下一步。</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-top">
+          <div class="prompt-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="prompt-title">📝 场景二：三语作文（华文作文 / BM Karangan / English Essay）润色不代写</span></div>
+          <button class="copy-btn" onclick="copyText(this)">📋 一键复制</button>
+        </div>
+        <div class="prompt-body">以下是我自己写的中学作文草稿：[粘贴草稿]。
+请你绝对不要帮我重写整篇文章，以免失去我的个人风格。请帮我做三件事：
+1. 标出语法、拼写或病句错误，并简短解释原因；
+2. 指出哪一段论证不够具体，给我 2 个思考问题，引导我自己补充马来西亚本土生活例子；
+3. 给出 5 个更自然、不生硬的衔接词或谚语成语（Peribahasa / Idioms）升级建议（附中文解释）。</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-top">
+          <div class="prompt-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="prompt-title">📖 场景三：历史 / 地理 / 科学 / 道德教育考前主动回忆自测</span></div>
+          <button class="copy-btn" onclick="copyText(this)">📋 一键复制</button>
+        </div>
+        <div class="prompt-body">我刚温习完中学【科目】第 [X] 章《[课题名称]》（可配合上传笔记至 NotebookLM）。
+请扮演我的考官，根据这课的核心考点，每次只问我 1 道简答题或 KBAT 高阶思考题。等我回答后，请对照标准得分点评价我的答案遗漏了什么关键词，再出下一题。请严格依据马来西亚中学课本内容提问。</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-top">
+          <div class="prompt-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="prompt-title">🎯 场景四：错题本根因诊断与同类变式题巩固</span></div>
+          <button class="copy-btn" onclick="copyText(this)">📋 一键复制</button>
+        </div>
+        <div class="prompt-body">我在测验中做错了这道题：[粘贴题目与你的错误解法]，正确答案是：[标准答案]。
+请帮我诊断我是属于“概念误解”、“审题漏条件”还是“计算粗心”，用中学生秒懂的通俗比喻重新讲一遍该知识点，并出 2 道难度相近的同类新题让我立刻自测（先别给新题答案）。</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-top">
+          <div class="prompt-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="prompt-title">💻 场景五：Python / HTML 网页代码除错教练（电脑科与电脑资讯社适用）</span></div>
+          <button class="copy-btn" onclick="copyText(this)">📋 一键复制</button>
+        </div>
+        <div class="prompt-body">我正在学习【Python / HTML 网页实作】，下面这段代码报错或运行结果不对：[粘贴代码与报错信息]。
+请不要直接把改好的完整代码丢给我，请用白话告诉我：① 错误出在第几行、是什么原因触发的；② 给我修改提示，让我自己动手修好它！</div>
+      </div>
+    </section>
+
+    <!-- ==================== 第 6 章 ==================== -->
+    <section class="chapter" id="ch6">
+      <div class="chap-head">
+        <div class="chap-icon">🛡️</div>
+        <div>
+          <div class="chap-kicker">第三部分 · 学生自主学习手册</div>
+          <h2 class="chap-title">第 6 章　学生篇：事实核查、个人隐私与学术诚信自检</h2>
+        </div>
+      </div>
+
+      <div class="traffic-3" style="grid-template-columns: 1fr 1fr;">
+        <div class="t-card t-amber">
+          <span class="t-badge">🔎 识别“AI 幻觉与偏差”三步核查</span>
+          <p><strong>1. 核对课本原义：</strong>涉及 UEC / SPM 定义、科学单位与标准术语，一律以官方课本为准。</p>
+          <p><strong>2. 交叉比对权威来源：</strong>具体数据、年份、名人名言须到 KPM、国家统计局或主流报章二次查证；打不开的网址立刻弃用。</p>
+          <p><strong>3. 审视多元尊重：</strong>检查是否存在刻板印象或忽视马来西亚多元族群文化敏感性的片面表述。</p>
+        </div>
+
+        <div class="t-card t-red">
+          <span class="t-badge">🔐 个人隐私与网安三大守则</span>
+          <p><strong>1. 绝不喂敏感隐私：</strong>不输入全名、身份证号（IC）、住址、电话、学校密码或家庭财务信息。</p>
+          <p><strong>2. 零容忍反恶搞换脸：</strong>绝不上传同学或师长照片/语音制作 Deepfake 恶搞图文视频（违校规及大马 MCMC 法规）。</p>
+          <p><strong>3. 真实心理支持：</strong>遇学业或人际困扰，请找学校辅导老师（Guru Bimbingan dan Kaunseling）、班主任或家人倾诉。</p>
+        </div>
+      </div>
+
+      <div class="callout callout-teal">
+        <span class="callout-icon">✅</span>
+        <div>
+          <strong>交作业前 30 秒“学术诚信自检”四问：</strong><br>
+          ① 这份作业是否符合老师标注的<strong>“红 / 黄 / 绿灯”</strong>权限？ &nbsp;|&nbsp;
+          ② 明天老师随机抽问任何一段，我能<strong>合上本子讲清楚</strong>吗？<br>
+          ③ 我是否已核实文中所有数据、年份与术语，并改掉了生硬的“AI 机械腔”？ &nbsp;|&nbsp;
+          ④ 若用了 AI 辅助，是否在末尾<strong>诚实填写了声明</strong>？
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第 7 章 ==================== -->
+    <section class="chapter" id="ch7">
+      <div class="chap-head">
+        <div class="chap-icon">📎</div>
+        <div>
+          <div class="chap-kicker">第四部分 · 即用型校园附表与模板</div>
+          <h2 class="chap-title">第 7 章　即用型校园附表、声明表模板与官方参考依据</h2>
+        </div>
+      </div>
+
+      <h3 class="sec-h3">附录 A：学生作业《AI 辅助使用声明表》（✂️ 可复印裁剪或粘贴于作业末页）</h3>
+      <div class="form-box">
+        <div class="form-row">
+          <strong>学生姓名：</strong><span class="line-blank"></span> &nbsp;&nbsp;
+          <strong>班级：</strong><span class="line-blank" style="min-width:85px;"></span> &nbsp;&nbsp;
+          <strong>日期：</strong><span class="line-blank" style="min-width:105px;"></span>
+        </div>
+        <div class="form-row">
+          <strong>科目与作业名称：</strong><span class="line-blank" style="min-width:260px;"></span> &nbsp;&nbsp;
+          <strong>作业灯号：</strong> ☐ 🟡 黄灯（有限辅助） &nbsp; ☐ 🟢 绿灯（鼓励协作）
+        </div>
+        <div class="form-row">
+          <strong>1. 本次使用的 AI 工具名称（如 Google Gemini / NotebookLM / DELIMa AI / Cikgu ILMU / Canva 等）：</strong>
+          <div style="border-bottom:1px solid #94a3b8; height:22px; margin-top:4px;"></div>
+        </div>
+        <div class="form-row">
+          <strong>2. 我在以下环节获得了 AI 辅助（可复选）：</strong><br>
+          ☐ 前期灵感与选题脑暴 &nbsp;&nbsp; ☐ 查找背景资料与概念解释 &nbsp;&nbsp; ☐ 查看解题提示 / 例题拆解<br>
+          ☐ 语法检查与词汇润色 &nbsp;&nbsp; ☐ 辅助生成代码框架 / 视觉配图 &nbsp;&nbsp; ☐ 未使用 AI，全程独立完成
+        </div>
+        <div class="form-row">
+          <strong>3. 我如何核查事实、修改建议并融入个人思考（简述 2–3 句）：</strong>
+          <div style="border-bottom:1px solid #94a3b8; height:22px; margin-top:4px;"></div>
+          <div style="border-bottom:1px solid #94a3b8; height:22px; margin-top:4px;"></div>
+        </div>
+        <p style="font-size:12.6px; color:var(--muted); margin:10px 0;">
+          本人郑重声明：上述记录属实，本作业的最终核心观点、整理与表达均由本人独立完成，且能随时向教师口头说明构思过程。
+        </p>
+        <div class="form-row" style="margin-bottom:0;">
+          <strong>✍️ 学生签名：</strong><span class="line-blank"></span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          <strong>👨‍🏫 科任教师审阅：</strong><span class="line-blank"></span>
+        </div>
+      </div>
+
+      <h3 class="sec-h3">附录 B：教师备课与评量 AI 核查清单</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:20%">教学阶段</th>
+              <th>核心核查项目（发布或批改前逐项确认）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>📋 备课与出题</strong></td>
+              <td>☐ 已核对 UEC / KSSM / DSKP 课纲术语与本地事实 &nbsp;&nbsp;&nbsp; ☐ 已去除所有学生可识别个人隐私信息</td>
+            </tr>
+            <tr>
+              <td><strong>🚦 布置作业</strong></td>
+              <td>☐ 已明确标注红 / 黄 / 绿灯权限 &nbsp;&nbsp;&nbsp; ☐ 已纳入草图、本土情境、微答辩或过程反思等防代写机制</td>
+            </tr>
+            <tr>
+              <td><strong>💬 批改与反馈</strong></td>
+              <td>☐ 最终评分与评语由教师亲自把关 &nbsp;&nbsp;&nbsp; ☐ 对疑似“AI 过度加工”作业采取口头追问与正向重写辅导</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sec-h3">附录 C：参考依据与马来西亚官方教育资源</h3>
+      <ul class="ref-list">
+        <li>《星洲日报·大都会·学海》（2026年12月23日，第08版）：《依赖AI影响思考？——教师有招识别 家长也需引导》，霹雳区学记陈晓琳（PK2677）专题报道与中学生线上民调数据（N = 35）。</li>
+        <li>马来西亚教育部（KPM）：<em>Surat Pekeliling Ikhtisas KPM Bilangan 2 Tahun 2026 — Panduan Literasi Kecerdasan Buatan (AI)</em>（2026年5月8日）：<a href="https://www.moe.gov.my/storage/files/shares/pekeliling_dan_garis_panduan/2026/SPI%20KPM%20BIL%202%20TAHUN%202026_PANDUAN%20LITERASI%20AI.pdf" target="_blank" rel="noopener">官方通令 PDF</a></li>
+        <li>马来西亚教育部（KPM）：<em>Peluncuran Prakarsa AI Pendidikan Negara "AI Temu AI"</em>（衔接 RPM 2026–2035 与 Dasar Pendidikan Digital）：<a href="https://www.moe.gov.my/peluncuran-prakarsa-ai-pendidikan-negara-ai-temu-a" target="_blank" rel="noopener">KPM 官网发布</a></li>
+        <li>Berita Harian（2026）：<em>KPM Terbitkan SPI Bilangan 2 Tahun 2026 Garis Panduan Literasi AI Dalam Pendidikan</em>：<a href="https://www.bharian.com.my/luminate/1730105/kpm-terbitkan-spi-bilangan-2-tahun-2026-garis-panduan-literasi-ai-dalam-pendidikan" target="_blank" rel="noopener">新闻报道</a></li>
+        <li>Portal Berita RTM（2026年11月11日）：<em>KPM muktamadkan garis panduan literasi AI</em>：<a href="https://berita.rtm.gov.my/nasional/senarai-berita-nasional/senarai-artikel/kpm-muktamadkan-garis-panduan-literasi-ai/" target="_blank" rel="noopener">RTM 官方报道</a></li>
+        <li>TechBarrista（2026年11月29日）：<em>Malaysia's AI Education Plan Explained for Parents（DELIMa 3.0 与 Cikgu ILMU 介绍）</em>：<a href="https://www.techbarrista.com/malaysia-ai-education-plan/" target="_blank" rel="noopener">家长导读文章</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>马来西亚中学 AI 辅助教与学完整使用手册（2027 师生双轨图文正式版）</strong><br>
+    校本推广与整理：亚罗士打新民独中 · 电脑资讯科 &amp; 电脑资讯社（YU SIR） ｜ Learn · Build · Ship
+  </footer>
+
+  <div class="toast" id="toast">✅ 提示词已复制到剪贴板！</div>
+
+  <script>
+    function filterChap(id, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const preface = document.getElementById('preface');
+      preface.style.display = (id === 'all' || id === 'ch1') ? 'grid' : 'none';
+      document.querySelectorAll('.chapter').forEach(ch => {
+        if (id === 'all' || ch.id === id) ch.classList.remove('hidden');
+        else ch.classList.add('hidden');
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function copyText(btn) {
+      const text = btn.closest('.prompt-card').querySelector('.prompt-body').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.innerText;
+        btn.innerText = '✅ 已复制';
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => { btn.innerText = old; toast.classList.remove('show'); }, 1800);
+      });
+    }
+
+    function printAll() {
+      document.getElementById('preface').style.display = 'grid';
+      document.querySelectorAll('.chapter').forEach(ch => ch.classList.remove('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelector('.tab-btn').classList.add('active');
+      setTimeout(() => window.print(), 150);
+    }
+  </script>
+
+</body>
+</html>
