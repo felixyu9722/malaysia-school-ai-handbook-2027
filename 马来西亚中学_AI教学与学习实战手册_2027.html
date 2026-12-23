@@ -643,27 +643,38 @@
     }
 
     .j-card {
-      background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
-      border: 1.5px solid #99f6e4;
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+      border: 1.5px solid #cbd5e1;
       border-radius: 13px;
-      padding: 14px;
+      padding: 16px 14px;
       text-align: center;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
     }
+    .j-card.jc-1 { background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%); border-color: #93c5fd; }
+    .j-card.jc-2 { background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%); border-color: #5eead4; }
+    .j-card.jc-3 { background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%); border-color: #fcd34d; }
+    .j-card.jc-4 { background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 100%); border-color: #c4b5fd; }
+    .j-card.jc-5 { background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%); border-color: #6ee7b7; }
 
     .j-char {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
       background: linear-gradient(135deg, #0d9488, #2563eb);
       color: #ffffff;
-      font-weight: 800;
-      font-size: 16px;
+      font-weight: 900;
+      font-size: 17px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 8px;
-      box-shadow: 0 6px 14px rgba(13, 148, 136, 0.25);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14);
     }
+    .jc-1 .j-char { background: linear-gradient(135deg, #2563eb, #3b82f6); }
+    .jc-2 .j-char { background: linear-gradient(135deg, #0d9488, #14b8a6); }
+    .jc-3 .j-char { background: linear-gradient(135deg, #d97706, #f59e0b); }
+    .jc-4 .j-char { background: linear-gradient(135deg, #7c3aed, #8b5cf6); }
+    .jc-5 .j-char { background: linear-gradient(135deg, #059669, #10b981); }
 
     .j-card h4 { font-size: 14.5px; font-weight: 800; color: var(--navy); margin-bottom: 5px; }
     .j-card p { font-size: 12.6px; color: var(--muted); line-height: 1.5; }
@@ -1229,32 +1240,29 @@
       </p>
 
       <h3 class="sec-h3">5.1 中学生高效用 AI 五步法（思 — 问 — 辨 — 改 — 述）</h3>
-      <div class="visual-banner">
-        <img src="assets/five_steps_journey.jpg" alt="中学生高效用 AI 五步思考路线图" />
-      </div>
 
       <div class="journey-5">
-        <div class="j-card">
+        <div class="j-card jc-1">
           <div class="j-char">思</div>
           <h4>1. 先独立思考</h4>
           <p>先动脑 10–15 分钟写草稿或作文提纲，脑中先有锚点，绝不空手问 AI。</p>
         </div>
-        <div class="j-card">
+        <div class="j-card jc-2">
           <div class="j-char">问</div>
           <h4>2. 要思路提示</h4>
           <p>让 AI 当苏格拉底私教，只给下一步小提示与公式，不直接吐出完整解答。</p>
         </div>
-        <div class="j-card">
+        <div class="j-card jc-3">
           <div class="j-char">辨</div>
           <h4>3. 核查防幻觉</h4>
           <p>对照独中 / KSSM 课本核实定义、公式与年份，警惕 AI 胡编假信息。</p>
         </div>
-        <div class="j-card">
+        <div class="j-card jc-4">
           <div class="j-char">改</div>
           <h4>4. 关屏去机械味</h4>
           <p>关掉 AI 窗口，结合自己的生活经验与课堂例子自然重写，真正属于你。</p>
         </div>
-        <div class="j-card">
+        <div class="j-card jc-5">
           <div class="j-char">述</div>
           <h4>5. 费曼复述自测</h4>
           <p>合上笔记，能在 1 分钟内向同学讲清解题或论证逻辑，才算彻底掌握！</p>
