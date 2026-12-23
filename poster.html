@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>教室墙贴：校园 AI 红绿灯与提问铁律 (2027 图文海报版)</title>
+  <title>教室墙贴：校园 AI 红绿灯规范与高效提问铁律 (A4 海报)</title>
   <style>
     :root {
-      --teal-950: #062426;
-      --teal-900: #0f3d3e;
-      --teal-600: #0d9488;
+      --teal-dark: #0f3d3e;
+      --teal-mid: #0d9488;
       --navy: #0f172a;
       --slate: #334155;
       --muted: #64748b;
@@ -19,7 +18,7 @@
 
     body {
       font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
-      background: #94a3b8;
+      background: #cbd5e1;
       color: var(--navy);
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
@@ -27,13 +26,13 @@
 
     .toolbar {
       position: fixed;
-      top: 14px;
-      right: 18px;
+      top: 16px;
+      right: 20px;
       z-index: 99;
       background: rgba(255, 255, 255, 0.96);
       padding: 9px 14px;
       border-radius: 10px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
       border: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -42,13 +41,13 @@
 
     .toolbar span { font-size: 12px; color: var(--muted); }
     .toolbar button {
-      background: linear-gradient(135deg, #0f3d3e, #0d9488);
+      background: linear-gradient(135deg, #0d9488, #2563eb);
       color: #fff;
       border: none;
-      padding: 7px 15px;
-      border-radius: 7px;
+      padding: 8px 16px;
+      border-radius: 8px;
       font-weight: 700;
-      font-size: 12.8px;
+      font-size: 13px;
       cursor: pointer;
       font-family: inherit;
     }
@@ -57,308 +56,361 @@
     .poster {
       width: 210mm;
       height: 297mm;
-      margin: 14px auto;
-      background: #f8fafc;
-      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.28);
+      margin: 16px auto;
+      background: #ffffff;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.22);
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
 
-    /* Illustrated Hero Header */
+    /* Clean Bold Vector Hero */
     .hero {
-      background: linear-gradient(135deg, #062426 0%, #0f3d3e 55%, #172554 100%);
+      background: linear-gradient(135deg, #072b2d 0%, #0d9488 58%, #1d4ed8 100%);
       color: #ffffff;
-      padding: 8mm 11mm 7mm 11mm;
-      display: grid;
-      grid-template-columns: 1.28fr 0.72fr;
-      gap: 12px;
-      align-items: center;
-      border-bottom: 3.5px solid #f59e0b;
+      padding: 10.5mm 13mm 8.5mm 13mm;
       position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -30px;
+      top: -40px;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.16) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
     }
 
     .hero-tag {
       display: inline-block;
-      background: rgba(20, 184, 166, 0.22);
-      border: 1px solid rgba(94, 234, 212, 0.45);
-      color: #99f6e4;
-      font-size: 7.4pt;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #ccfbf1;
+      font-size: 8pt;
       font-weight: 800;
-      letter-spacing: 0.8px;
-      padding: 2px 9px;
+      letter-spacing: 1px;
+      padding: 2.5px 11px;
       border-radius: 999px;
-      margin-bottom: 4px;
+    }
+
+    .hero-zero-pill {
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 8pt;
+      font-weight: 900;
+      padding: 2.5px 11px;
+      border-radius: 999px;
     }
 
     .hero h1 {
-      font-size: 19.5pt;
+      font-size: 24pt;
       font-weight: 900;
-      line-height: 1.18;
+      letter-spacing: 1px;
       margin-bottom: 4px;
-      letter-spacing: 0.5px;
+      line-height: 1.18;
     }
 
-    .hero p {
-      font-size: 8.6pt;
-      color: #cbd5e1;
-      line-height: 1.4;
+    .hero-sub {
+      font-size: 10pt;
+      color: #e0f2fe;
+      font-weight: 500;
     }
 
-    .hero p strong { color: #fde68a; }
-
-    .hero-img-box {
-      border-radius: 9px;
-      overflow: hidden;
-      border: 1.5px solid rgba(94, 234, 212, 0.4);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-      height: 29mm;
-    }
-
-    .hero-img-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    /* Sub-banner Motto Bar */
+    .motto-strip {
+      background: #f0fdfa;
+      border-bottom: 2px solid #99f6e4;
+      padding: 6px 13mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9pt;
+      font-weight: 800;
+      color: #0f766e;
     }
 
     /* Main Content Stack */
     .content {
-      padding: 5.5mm 10.5mm 5mm 10.5mm;
+      padding: 7.5mm 12.5mm 6.5mm 12.5mm;
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 5.5px;
+      gap: 8px;
     }
 
     .sec-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .sec-title {
-      font-size: 10pt;
+      font-size: 11.2pt;
       font-weight: 900;
-      color: var(--teal-900);
+      color: var(--navy);
       display: flex;
       align-items: center;
-      gap: 6px;
-    }
-
-    .sec-pill {
-      font-size: 7.2pt;
-      font-weight: 700;
-      color: #0f766e;
-      background: #ccfbf1;
-      padding: 1.5px 8px;
-      border-radius: 999px;
-    }
-
-    /* Section 1: 3D Traffic Light Art + 3 Cards */
-    .traffic-panel {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 8px 7px;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03);
-    }
-
-    .traffic-banner {
-      height: 24mm;
-      border-radius: 7px;
-      overflow: hidden;
-      margin-bottom: 6px;
-      border: 1px solid #1e293b;
-    }
-
-    .traffic-banner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 52%;
-      display: block;
-    }
-
-    .lights-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
       gap: 7px;
     }
 
-    .light-card {
-      border-radius: 8px;
-      padding: 6.5px 8px;
-      border: 1.5px solid var(--border);
+    .sec-num {
+      display: inline-flex;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #0d9488, #2563eb);
+      color: #ffffff;
+      font-size: 9pt;
+      font-weight: 900;
+      align-items: center;
+      justify-content: center;
     }
-    .l-red { background: linear-gradient(180deg, #fef2f2, #ffffff); border-color: #fca5a5; }
-    .l-amber { background: linear-gradient(180deg, #fffbeb, #ffffff); border-color: #fcd34d; }
-    .l-green { background: linear-gradient(180deg, #ecfdf5, #ffffff); border-color: #6ee7b7; }
 
-    .l-badge {
-      display: inline-block;
-      font-size: 7.8pt;
-      font-weight: 800;
-      color: #fff;
-      padding: 1.5px 8px;
+    .sec-note {
+      font-size: 8pt;
+      font-weight: 700;
+      color: #0f766e;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      padding: 2px 9px;
       border-radius: 999px;
-      margin-bottom: 3px;
     }
-    .l-red .l-badge { background: #dc2626; }
-    .l-amber .l-badge { background: #d97706; }
-    .l-green .l-badge { background: #059669; }
 
-    .light-card p {
-      font-size: 7.5pt;
-      line-height: 1.38;
-      color: var(--slate);
+    /* ==================== 1. TRAFFIC LIGHTS ==================== */
+    .lights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .light-card {
+      border-radius: 11px;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .l-red { background: linear-gradient(180deg, #fef2f2 0%, #ffffff 100%); border-color: #fca5a5; border-top: 4.5px solid #dc2626; }
+    .l-amber { background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%); border-color: #fcd34d; border-top: 4.5px solid #d97706; }
+    .l-green { background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%); border-color: #6ee7b7; border-top: 4.5px solid #059669; }
+
+    .l-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       margin-bottom: 2px;
     }
-    .light-card p:last-child { margin-bottom: 0; }
+
+    .l-pill {
+      font-size: 9.2pt;
+      font-weight: 900;
+      padding: 2.5px 10px;
+      border-radius: 999px;
+      color: #ffffff;
+    }
+    .l-red .l-pill { background: #dc2626; }
+    .l-amber .l-pill { background: #d97706; }
+    .l-green .l-pill { background: #059669; }
+
+    .l-dots {
+      display: inline-flex;
+      gap: 4px;
+      background: #1e293b;
+      padding: 3.5px 6px;
+      border-radius: 999px;
+    }
+    .bulb { width: 8px; height: 8px; border-radius: 50%; background: #475569; }
+    .bulb.on-r { background: #ff4d4f; box-shadow: 0 0 6px #ff4d4f; }
+    .bulb.on-y { background: #fbbf24; box-shadow: 0 0 6px #fbbf24; }
+    .bulb.on-g { background: #34d399; box-shadow: 0 0 6px #34d399; }
+
+    .light-card p {
+      font-size: 8.6pt;
+      line-height: 1.46;
+      color: var(--slate);
+    }
     .light-card strong { color: var(--navy); }
 
-    /* Section 2: 5-Step Journey Art + 5 Cards */
-    .journey-panel {
-      background: #ffffff;
-      border: 1.5px solid #99f6e4;
-      border-radius: 10px;
-      padding: 6px 8px 7px;
-    }
-
-    .journey-banner {
-      height: 22mm;
-      border-radius: 7px;
-      overflow: hidden;
-      margin-bottom: 5px;
-      border: 1px solid #e2e8f0;
-      background: #ffffff;
-    }
-
-    .journey-banner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 50%;
-      display: block;
-    }
-
+    /* ==================== 2. FIVE-STEP PIPELINE ==================== */
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-    }
-
-    .step-item {
-      background: linear-gradient(180deg, #f0fdfa, #ffffff);
-      border: 1px solid #ccfbf1;
-      border-radius: 7px;
-      padding: 5px 5px;
-      text-align: center;
-    }
-
-    .step-char {
-      display: inline-flex;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #0f3d3e, #0d9488);
-      color: #ffffff;
-      font-size: 8.2pt;
-      font-weight: 800;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 2px;
-    }
-
-    .step-name {
-      font-size: 7.9pt;
-      font-weight: 800;
-      color: var(--teal-900);
-      margin-bottom: 1.5px;
-    }
-
-    .step-desc {
-      font-size: 7pt;
-      line-height: 1.32;
-      color: var(--slate);
-    }
-
-    /* Section 3: Chat Bubble Prompts */
-    .prompts-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
 
-    .bubble-card {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: #f1f5f9;
-      border-radius: 9px;
-      padding: 7px 10px;
-      border-left: 4px solid #f59e0b;
+    .step-card {
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      position: relative;
     }
 
-    .bubble-card h4 {
-      font-size: 8.2pt;
-      font-weight: 800;
-      color: #5eead4;
+    .sc-1 { background: linear-gradient(180deg, #eff6ff, #ffffff); border-color: #93c5fd; }
+    .sc-2 { background: linear-gradient(180deg, #f0fdfa, #ffffff); border-color: #5eead4; }
+    .sc-3 { background: linear-gradient(180deg, #fffbeb, #ffffff); border-color: #fcd34d; }
+    .sc-4 { background: linear-gradient(180deg, #f5f3ff, #ffffff); border-color: #c4b5fd; }
+    .sc-5 { background: linear-gradient(180deg, #ecfdf5, #ffffff); border-color: #6ee7b7; }
+
+    .step-badge {
+      display: inline-flex;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      color: #ffffff;
+      font-size: 11pt;
+      font-weight: 900;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 5px;
+    }
+    .sc-1 .step-badge { background: #2563eb; }
+    .sc-2 .step-badge { background: #0d9488; }
+    .sc-3 .step-badge { background: #d97706; }
+    .sc-4 .step-badge { background: #7c3aed; }
+    .sc-5 .step-badge { background: #059669; }
+
+    .step-name {
+      font-size: 9.2pt;
+      font-weight: 900;
+      color: var(--navy);
       margin-bottom: 3px;
+    }
+
+    .step-desc {
+      font-size: 7.9pt;
+      line-height: 1.4;
+      color: var(--slate);
+    }
+
+    /* ==================== 3. BRIGHT QUOTE PROMPT CARDS ==================== */
+    .prompts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .quote-card {
+      border-radius: 11px;
+      padding: 10px 13px;
+      border: 1.5px solid #bae6fd;
+      background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%);
+      border-left: 5px solid #0284c7;
+    }
+
+    .quote-card.warm {
+      border-color: #fed7aa;
+      background: linear-gradient(135deg, #fff7ed 0%, #ffffff 100%);
+      border-left-color: #ea580c;
+    }
+
+    .quote-card h4 {
+      font-size: 9.4pt;
+      font-weight: 900;
+      color: #0369a1;
+      margin-bottom: 4px;
+    }
+
+    .quote-card.warm h4 { color: #c2410c; }
+
+    .quote-card p {
+      font-size: 8.5pt;
+      line-height: 1.5;
+      color: var(--navy);
+    }
+
+    .quote-card strong {
+      background: rgba(254, 240, 138, 0.7);
+      padding: 0 3px;
+      border-radius: 3px;
+    }
+
+    /* ==================== 4 & 5. SAFETY & SELF-CHECK ==================== */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .safe-box {
+      background: linear-gradient(180deg, #fef2f2 0%, #ffffff 100%);
+      border: 1.5px solid #fecaca;
+      border-radius: 11px;
+      padding: 10px 13px;
+    }
+
+    .safe-box h3 {
+      font-size: 10pt;
+      font-weight: 900;
+      color: #991b1b;
+      margin-bottom: 5px;
       display: flex;
       align-items: center;
       gap: 5px;
     }
 
-    .bubble-card p {
-      font-size: 7.4pt;
-      line-height: 1.42;
-      color: #e2e8f0;
-    }
-    .bubble-card strong { color: #fde68a; }
-
-    /* Section 4 & 5: Bottom Dual Cards */
-    .bottom-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .safe-box {
-      background: linear-gradient(180deg, #fef2f2, #ffffff);
-      border: 1.5px solid #fecaca;
-      border-radius: 9px;
-      padding: 6.5px 9px;
-      font-size: 7.5pt;
-      line-height: 1.42;
+    .safe-box ul {
+      padding-left: 16px;
+      font-size: 8.4pt;
+      line-height: 1.52;
       color: #7f1d1d;
     }
-    .safe-box h3 { font-size: 8.6pt; font-weight: 900; color: #991b1b; margin-bottom: 3px; }
-    .safe-box ul { padding-left: 13px; }
-    .safe-box li { margin-bottom: 2px; }
+
+    .safe-box li { margin-bottom: 3.5px; }
+    .safe-box strong { color: #991b1b; }
 
     .check-box {
-      background: linear-gradient(180deg, #eff6ff, #ffffff);
-      border: 1.5px solid #bfdbfe;
-      border-radius: 9px;
-      padding: 6.5px 9px;
-      font-size: 7.5pt;
-      line-height: 1.42;
-      color: #1e3a8a;
+      background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+      border: 1.5px solid #99f6e4;
+      border-radius: 11px;
+      padding: 10px 13px;
     }
-    .check-box h3 { font-size: 8.6pt; font-weight: 900; color: #1d4ed8; margin-bottom: 3px; }
-    .check-box ol { padding-left: 14px; }
-    .check-box li { margin-bottom: 2px; }
+
+    .check-box h3 {
+      font-size: 10pt;
+      font-weight: 900;
+      color: #0f766e;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .check-box ol {
+      padding-left: 17px;
+      font-size: 8.4pt;
+      line-height: 1.52;
+      color: #134e4a;
+    }
+
+    .check-box li { margin-bottom: 3.5px; }
+    .check-box strong { color: #0f3d3e; }
 
     /* Footer */
     .footer {
-      background: var(--teal-950);
+      background: #072b2d;
       color: #cbd5e1;
-      padding: 5px 11mm;
+      padding: 6.5px 13mm;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 7.6pt;
+      font-size: 8.2pt;
     }
     .footer strong { color: #5eead4; }
 
@@ -373,103 +425,116 @@
 <body>
 
   <div class="toolbar">
-    <span>打印设置：A4 纵向 · 边距“无” · 勾选“背景图形”</span>
-    <button onclick="window.print()">🖨️ 打印 / 另存为 PDF 海报</button>
+    <span>打印建议：A4 纵向 · 边距选“无” · 勾选“背景图形”</span>
+    <button onclick="window.print()">🖨️ 打印 / 另存为 PDF 墙贴</button>
   </div>
 
   <div class="poster">
-    <!-- Illustrated Hero -->
+    <!-- Clean Bold Header -->
     <header class="hero">
-      <div>
-        <div class="hero-tag">🇲🇾 SPI KPM BIL. 2 TAHUN 2026 · UEC / KSSM / SPM 校园通用指南</div>
-        <h1>校园 AI 红绿灯规范与提问铁律</h1>
-        <p>大脑掌舵，AI 护航！民调显示 <strong>0% 学生能靠照抄 AI 提高闭卷考分</strong>——学会先思考再提问，让工具真正为你赋能。</p>
+      <div class="hero-top">
+        <span class="hero-tag">🇲🇾 SPI KPM BIL. 2 TAHUN 2026 · UEC / KSSM / SPM 校园通用守则</span>
+        <span class="hero-zero-pill">📊 调研真相：0% 靠照抄提高考分</span>
       </div>
-      <div class="hero-img-box">
-        <img src="assets/hero_ai_education.jpg" alt="大脑掌舵 AI 护航" />
-      </div>
+      <h1>校园 AI 红绿灯规范与提问铁律</h1>
+      <div class="hero-sub">AI 是启发思考的“脚手架”，不是替代大脑的“代写机” —— 先独立构思，再请 AI 当私教！</div>
     </header>
 
+    <div class="motto-strip">
+      <span>🧠 大脑掌舵 · AI 护航</span>
+      <span>🚦 先看灯号 · 守规使用</span>
+      <span>📖 核对课本 · 警惕幻觉</span>
+      <span>✍️ 坦诚声明 · 关屏重写</span>
+    </div>
+
     <main class="content">
-      <!-- 1. 3D Traffic Lights -->
-      <section class="traffic-panel">
+      <!-- 1. Traffic Lights -->
+      <section>
         <div class="sec-head">
-          <div class="sec-title">🚦 一、看清作业灯号再用 AI（校园三色授权标准）</div>
-          <span class="sec-pill">先看规则 · 诚实声明</span>
-        </div>
-        <div class="traffic-banner">
-          <img src="assets/traffic_lights_visual.jpg" alt="红黄绿三色 3D 灯号" />
+          <div class="sec-title"><span class="sec-num">1</span> 看清作业灯号再用 AI（校园三色授权标准）</div>
+          <span class="sec-note">未标注灯号者，默认按红灯或黄灯执行</span>
         </div>
         <div class="lights-grid">
           <div class="light-card l-red">
-            <span class="l-badge">🔴 红灯｜禁止 AI</span>
-            <p><strong>场景：</strong>随堂测验、模拟考、默写演算、纯手绘练习。</p>
-            <p><strong>边界：</strong>全程凭大脑独立完成，严禁任何生成式 AI。</p>
+            <div class="l-header">
+              <span class="l-pill">🔴 红灯｜禁止 AI</span>
+              <span class="l-dots"><span class="bulb on-r"></span><span class="bulb"></span><span class="bulb"></span></span>
+            </div>
+            <p><strong>适用场景：</strong>随堂测验、UEC/SPM 模拟考、默写演算、纯手绘练习。</p>
+            <p><strong>操作边界：</strong>全程凭大脑独立完成，严禁开启任何生成式 AI。</p>
+            <p><strong>声明要求：</strong>无需声明；违者按考纪或学术不端处理。</p>
           </div>
+
           <div class="light-card l-amber">
-            <span class="l-badge">🟡 黄灯｜有限辅助</span>
-            <p><strong>场景：</strong>常规三语作文、数理习题、史地科学简答。</p>
-            <p><strong>边界：</strong>仅限查概念、解题提示、语法体检；<strong>严禁代写并须附声明</strong>。</p>
+            <div class="l-header">
+              <span class="l-pill">🟡 黄灯｜有限辅助</span>
+              <span class="l-dots"><span class="bulb"></span><span class="bulb on-y"></span><span class="bulb"></span></span>
+            </div>
+            <p><strong>适用场景：</strong>常规三语作文、数理课后习题、历史/科学简答题。</p>
+            <p><strong>操作边界：</strong>仅限查概念、看例题提示、语法体检；<strong>严禁直接生成成品提交</strong>。</p>
+            <p><strong>声明要求：</strong>作业末页必填简短《AI 使用声明》。</p>
           </div>
+
           <div class="light-card l-green">
-            <span class="l-badge">🟢 绿灯｜鼓励协作</span>
-            <p><strong>场景：</strong>跨科专题（PBL）、辩论备赛、编程网页、多媒体。</p>
-            <p><strong>边界：</strong>深度协作，<strong>须附草稿轨迹、反思与声明</strong>，接受口头微答辩。</p>
+            <div class="l-header">
+              <span class="l-pill">🟢 绿灯｜鼓励协作</span>
+              <span class="l-dots"><span class="bulb"></span><span class="bulb"></span><span class="bulb on-g"></span></span>
+            </div>
+            <p><strong>适用场景：</strong>跨科专题（PBL）、辩论备赛、编程网页、多媒体创作。</p>
+            <p><strong>操作边界：</strong>允许深度协作，须保留<strong>初稿轨迹与修改反思</strong>。</p>
+            <p><strong>声明要求：</strong>须附过程记录与《AI 使用声明》，接受口头微答辩。</p>
           </div>
         </div>
       </section>
 
-      <!-- 2. 5-Step Journey -->
-      <section class="journey-panel">
-        <div class="sec-head">
-          <div class="sec-title">🧠 二、中学生高效用 AI 五步法（思 — 问 — 辨 — 改 — 述）</div>
-          <span class="sec-pill">拒绝沦为复制粘贴机</span>
-        </div>
-        <div class="journey-banner">
-          <img src="assets/five_steps_journey.jpg" alt="思问辨改述五步图解" />
-        </div>
-        <div class="steps-grid">
-          <div class="step-item">
-            <div class="step-char">思</div>
-            <div class="step-name">1. 先独立想</div>
-            <div class="step-desc">动脑 10–15 分钟写草稿提纲，绝不空手问 AI</div>
-          </div>
-          <div class="step-item">
-            <div class="step-char">问</div>
-            <div class="step-name">2. 要提示词</div>
-            <div class="step-desc">带草稿求“下一步提示”，不直接要完整答案</div>
-          </div>
-          <div class="step-item">
-            <div class="step-char">辨</div>
-            <div class="step-name">3. 核对课本</div>
-            <div class="step-desc">对照课本与官方核实数据，防 AI 幻觉胡编</div>
-          </div>
-          <div class="step-item">
-            <div class="step-char">改</div>
-            <div class="step-name">4. 关屏重写</div>
-            <div class="step-desc">关掉 AI 窗口，用自己语言与本地例子重写</div>
-          </div>
-          <div class="step-item">
-            <div class="step-char">述</div>
-            <div class="step-name">5. 费曼复述</div>
-            <div class="step-desc">合上本子能用 1 分钟讲清逻辑才算真学会</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. Dark Terminal Prompt Cards -->
+      <!-- 2. 5-Step Method -->
       <section>
         <div class="sec-head">
-          <div class="sec-title">💬 三、两句万能“防代写私教”提问金句（照着这样问，实力暴涨！）</div>
+          <div class="sec-title"><span class="sec-num">2</span> 中学生高效用 AI 五步法（思 → 问 → 辨 → 改 → 述）</div>
+          <span class="sec-note">拒绝沦为人肉复制粘贴机</span>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card sc-1">
+            <div class="step-badge">思</div>
+            <div class="step-name">1. 先独立想</div>
+            <div class="step-desc">先动脑 10–15 分钟列草稿或作文提纲，绝不空手问 AI</div>
+          </div>
+          <div class="step-card sc-2">
+            <div class="step-badge">问</div>
+            <div class="step-name">2. 要提示词</div>
+            <div class="step-desc">带草稿求“下一步小提示”，不直接索要完整答案</div>
+          </div>
+          <div class="step-card sc-3">
+            <div class="step-badge">辨</div>
+            <div class="step-name">3. 核对课本</div>
+            <div class="step-desc">对照官方课本核实定义与数据，严防 AI 幻觉胡编</div>
+          </div>
+          <div class="step-card sc-4">
+            <div class="step-badge">改</div>
+            <div class="step-name">4. 关屏重写</div>
+            <div class="step-desc">关掉 AI 窗口，结合个人理解与大马生活例子自然重写</div>
+          </div>
+          <div class="step-card sc-5">
+            <div class="step-badge">述</div>
+            <div class="step-name">5. 费曼复述</div>
+            <div class="step-desc">合上本子能用 1 分钟讲清逻辑，才算真正长进脑子里</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Golden Anti-Cheating Prompts -->
+      <section>
+        <div class="sec-head">
+          <div class="sec-title"><span class="sec-num">3</span> 两句万能“防代写私教”提问金句（照着这样问，实力真暴涨！）</div>
         </div>
         <div class="prompts-grid">
-          <div class="bubble-card">
-            <h4>🧮 数理 / 编程卡关时这样问：</h4>
-            <p>“我遇到这道题卡住了，<strong>我目前算到的步骤是……</strong> 请<strong>不要直接给我最终答案</strong>！请指出我卡住的课本概念，每次只给我<strong>下一步的小提示</strong>并反问我，等我算对再继续。”</p>
+          <div class="quote-card">
+            <h4>🧮 数理 / 会计 / 编程卡关时这样问：</h4>
+            <p>“我遇到这道题卡住了，<strong>我目前算到的步骤是……</strong> 请<strong>不要直接给我最终答案</strong>！请指出我卡住的地方涉及哪个课本概念，每次只给我<strong>下一步的小提示</strong>并反问我，等我算对再继续。”</p>
           </div>
-          <div class="bubble-card">
-            <h4>📝 华 / 国（BM）/ 英作文修改时这样问：</h4>
-            <p>“以下是我自己写的作文草稿。<strong>请不要替我重写全文</strong>！请帮我：① 标出语法病句并解释原因；② 问我 2 个问题引导我补充大马本地例子；③ 推荐 5 个进阶词汇/谚语（Peribahasa）。”</p>
+          <div class="quote-card warm">
+            <h4>📝 华文 / 国语（BM）/ 英语作文修改时这样问：</h4>
+            <p>“以下是我自己写的作文草稿。<strong>请不要替我重写全文</strong>！请帮我：① 标出语法病句并解释原因；② 问我 2 个启发问题引导我补充大马本地例子；③ 推荐 5 个进阶词汇或谚语（Peribahasa）。”</p>
           </div>
         </div>
       </section>
@@ -479,25 +544,25 @@
         <div class="safe-box">
           <h3>🛡️ 四、校园隐私与伦理三大绝对红线</h3>
           <ul>
-            <li><strong>不喂隐私（PDPA）：</strong>严禁输入全名、身份证（IC）、住址、电话、密码或成绩单。</li>
-            <li><strong>严禁换脸恶搞（零容忍）：</strong>严禁上传同学或师长照片/语音制作 Deepfake 恶搞内容（违校规及 MCMC 法规）。</li>
-            <li><strong>防幻觉与重关怀：</strong>AI 会编造假网址假名言；遇情绪困扰请找辅导老师或师长倾诉。</li>
+            <li><strong>不喂隐私（PDPA）：</strong>严禁向 AI 输入全名、身份证（IC）、住址、电话、学校密码或成绩单。</li>
+            <li><strong>严禁恶搞换脸（零容忍）：</strong>严禁上传同学或师长照片/语音制作 Deepfake 恶搞图文视频（违校规及 MCMC 法规）。</li>
+            <li><strong>警惕幻觉与情绪依赖：</strong>AI 会编造假网址假名言；遇学业或情绪困扰请找辅导老师或师长倾诉。</li>
           </ul>
         </div>
         <div class="check-box">
           <h3>✅ 五、交作业前 30 秒“学术诚信自检”四问</h3>
           <ol>
-            <li>这份作业是否符合老师标注的<strong>红 / 黄 / 绿灯</strong>权限？</li>
+            <li>这份作业是否符合科任老师标注的<strong>红 / 黄 / 绿灯</strong>权限？</li>
             <li>明天老师随机抽问任何一段，我能<strong>合上本子用白话讲清楚</strong>吗？</li>
-            <li>我是否已核对课本事实数据，并改掉了生硬的“机器腔”？</li>
-            <li>凡使用黄/绿灯 AI 辅助，我是否在末页<strong>诚实填写了声明</strong>？</li>
+            <li>我是否已对照课本核实数据年份，并改掉了生硬的“AI 机器腔”？</li>
+            <li>凡使用黄/绿灯 AI 辅助，我是否在作业末页<strong>诚实填写了声明</strong>？</li>
           </ol>
         </div>
       </section>
     </main>
 
     <footer class="footer">
-      <span><strong>亚罗士打新民独中</strong> · 电脑资讯科 &amp; 电脑资讯社 推广宣导</span>
+      <span><strong>亚罗士打新民独中</strong> · 电脑资讯科 &amp; 电脑资讯社 联合宣导</span>
       <span>坦诚声明受鼓励 · 独立思考赢未来 ｜ 2027 Edition</span>
     </footer>
   </div>

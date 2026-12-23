@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>马来西亚中学 AI 辅助教与学完整使用手册 (2027 图文升级版)</title>
+  <title>马来西亚中学 AI 辅助教与学完整使用手册 (2027 校本正式版)</title>
   <style>
     :root {
       --teal-950: #06282a;
@@ -30,7 +30,7 @@
 
     body {
       font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top right, #e0f2fe 0%, #f1f5f9 42%, #f8fafc 100%);
+      background: radial-gradient(circle at top right, #e0f2fe 0%, #f1f5f9 45%, #f8fafc 100%);
       color: var(--text);
       line-height: 1.68;
       font-size: 15px;
@@ -38,11 +38,11 @@
       print-color-adjust: exact;
     }
 
-    /* ==================== HERO COVER ==================== */
+    /* ==================== CLEAN TYPOGRAPHIC + KPI HERO ==================== */
     .hero {
-      background: linear-gradient(135deg, #062426 0%, #0f3d3e 48%, #172554 100%);
+      background: linear-gradient(135deg, #072b2d 0%, #0f4c4c 50%, #1e3a8a 100%);
       color: #ffffff;
-      padding: 44px 28px 40px;
+      padding: 44px 28px 38px;
       position: relative;
       overflow: hidden;
       border-bottom: 5px solid #f59e0b;
@@ -60,18 +60,10 @@
     }
 
     .hero-inner {
-      max-width: 1200px;
+      max-width: 1180px;
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.18fr 0.82fr;
-      gap: 32px;
-      align-items: center;
       position: relative;
       z-index: 1;
-    }
-
-    @media (max-width: 920px) {
-      .hero-inner { grid-template-columns: 1fr; }
     }
 
     .pill-row {
@@ -85,50 +77,86 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(20, 184, 166, 0.18);
-      border: 1px solid rgba(94, 234, 212, 0.38);
+      background: rgba(20, 184, 166, 0.2);
+      border: 1px solid rgba(94, 234, 212, 0.42);
       color: #99f6e4;
-      font-size: 12px;
+      font-size: 12.2px;
       font-weight: 700;
-      padding: 4px 12px;
+      padding: 4px 13px;
       border-radius: 999px;
       letter-spacing: 0.4px;
     }
 
     .hero-pill.gold {
-      background: rgba(245, 158, 11, 0.2);
-      border-color: rgba(252, 211, 77, 0.45);
+      background: rgba(245, 158, 11, 0.22);
+      border-color: rgba(252, 211, 77, 0.5);
       color: #fde68a;
     }
 
     .hero h1 {
-      font-size: clamp(27px, 3.3vw, 40px);
+      font-size: clamp(28px, 3.5vw, 42px);
       font-weight: 800;
-      line-height: 1.22;
+      line-height: 1.24;
       margin-bottom: 10px;
-      letter-spacing: 0.5px;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.3);
+      letter-spacing: 0.6px;
     }
 
     .hero-sub {
-      font-size: 16px;
-      color: #cbd5e1;
-      margin-bottom: 18px;
+      font-size: 16.5px;
+      color: #e2e8f0;
+      margin-bottom: 20px;
       font-weight: 500;
+      max-width: 860px;
+    }
+
+    .hero-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 820px) {
+      .hero-kpi-strip { grid-template-columns: 1fr; }
+    }
+
+    .hero-kpi {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-kpi-num {
+      font-size: 24px;
+      font-weight: 900;
+      color: #fbbf24;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .hero-kpi-text {
+      font-size: 12.8px;
+      color: #e2e8f0;
+      line-height: 1.4;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .hero-btn {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 9px 16px;
+      padding: 9px 18px;
       border-radius: 9px;
       font-size: 13.5px;
       font-weight: 700;
@@ -148,69 +176,35 @@
     }
 
     .hero-btn.ghost {
-      background: rgba(255, 255, 255, 0.12);
-      color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
     }
 
     .hero-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 20px;
+      gap: 8px 24px;
       padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
-      font-size: 12.6px;
-      color: #94a3b8;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 12.8px;
+      color: #cbd5e1;
     }
-    .hero-meta strong { color: #e2e8f0; }
-
-    .hero-art-wrap {
-      position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1.5px solid rgba(94, 234, 212, 0.35);
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
-      background: #06282a;
-    }
-
-    .hero-art-wrap img {
-      width: 100%;
-      display: block;
-      object-fit: cover;
-    }
-
-    .hero-stat-float {
-      position: absolute;
-      bottom: 12px;
-      left: 12px;
-      right: 12px;
-      background: rgba(15, 23, 42, 0.82);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 10px;
-      padding: 8px 13px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12.2px;
-      color: #e2e8f0;
-    }
-
-    .hero-stat-float strong { color: #fbbf24; font-size: 14px; }
+    .hero-meta strong { color: #ffffff; }
 
     /* ==================== STICKY BAR ==================== */
     .sticky-bar {
       position: sticky;
       top: 0;
       z-index: 95;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
     }
 
     .sticky-inner {
-      max-width: 1200px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 10px 24px;
       display: flex;
@@ -242,15 +236,15 @@
     }
 
     .tab-btn.active {
-      background: var(--teal-900);
+      background: var(--teal-800);
       color: #ffffff;
-      border-color: var(--teal-900);
-      box-shadow: 0 4px 10px rgba(15, 61, 62, 0.22);
+      border-color: var(--teal-800);
+      box-shadow: 0 4px 10px rgba(17, 94, 89, 0.22);
     }
 
     /* ==================== MAIN CONTAINER ==================== */
     .container {
-      max-width: 1200px;
+      max-width: 1180px;
       margin: 26px auto 60px;
       padding: 0 24px;
       display: flex;
@@ -261,26 +255,26 @@
     .preface-banner {
       background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
       border: 1px solid #99f6e4;
-      border-left: 6px solid var(--teal-800);
+      border-left: 6px solid var(--teal-600);
       border-radius: 14px;
       padding: 20px 24px;
       display: grid;
       grid-template-columns: auto 1fr;
       gap: 18px;
       align-items: center;
-      box-shadow: 0 8px 24px rgba(15, 61, 62, 0.06);
+      box-shadow: 0 8px 24px rgba(15, 61, 62, 0.05);
     }
 
     .preface-icon {
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       border-radius: 14px;
-      background: linear-gradient(135deg, var(--teal-900), var(--teal-600));
+      background: linear-gradient(135deg, #0d9488, #0284c7);
       display: flex;
       align-items: center;
       justify-content: center;
       color: #ffffff;
-      font-size: 26px;
+      font-size: 25px;
       box-shadow: 0 8px 18px rgba(13, 148, 136, 0.25);
     }
 
@@ -289,7 +283,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 30px 32px;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.045);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
     }
 
     .chapter.hidden { display: none; }
@@ -307,14 +301,14 @@
       width: 46px;
       height: 46px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #0f3d3e, #0d9488);
+      background: linear-gradient(135deg, #0d9488, #2563eb);
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 22px;
       flex-shrink: 0;
-      box-shadow: 0 6px 14px rgba(13, 148, 136, 0.22);
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.2);
     }
 
     .chap-kicker {
@@ -384,25 +378,9 @@
     }
 
     .donut-svg { width: 72px; height: 72px; flex-shrink: 0; }
-
-    .donut-info .big-num {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--navy);
-      line-height: 1.1;
-    }
-
-    .donut-info .d-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--teal-800);
-      margin-top: 2px;
-    }
-
-    .donut-info .d-sub {
-      font-size: 11.8px;
-      color: var(--subtle);
-    }
+    .donut-info .big-num { font-size: 22px; font-weight: 800; color: var(--navy); line-height: 1.1; }
+    .donut-info .d-title { font-size: 13px; font-weight: 700; color: var(--teal-800); margin-top: 2px; }
+    .donut-info .d-sub { font-size: 11.8px; color: var(--subtle); }
 
     .chart-grid {
       display: grid;
@@ -412,12 +390,7 @@
       border-top: 1px dashed var(--border);
     }
 
-    .chart-col h4 {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 10px;
-    }
+    .chart-col h4 { font-size: 13.5px; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
 
     .bar-row {
       display: grid;
@@ -430,7 +403,7 @@
 
     .bar-label { text-align: right; color: var(--muted); font-weight: 600; }
     .bar-track { background: #e2e8f0; height: 14px; border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0f766e, #14b8a6); }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0d9488, #14b8a6); }
     .bar-fill.orange { background: linear-gradient(90deg, #d97706, #f59e0b); }
     .bar-fill.zero { width: 3px !important; background: #ef4444; }
     .bar-val { font-weight: 800; color: var(--navy); }
@@ -448,56 +421,22 @@
       border: 1px solid var(--border);
       border-top: 4px solid var(--teal-600);
       border-radius: 12px;
-      padding: 15px 16px;
+      padding: 16px;
     }
-
     .pillar-box:nth-child(2) { border-top-color: #2563eb; }
     .pillar-box:nth-child(3) { border-top-color: #7c3aed; }
     .pillar-box:nth-child(4) { border-top-color: #ea580c; }
 
-    .pillar-box .p-icon {
-      font-size: 22px;
-      margin-bottom: 6px;
-      display: inline-block;
-    }
+    .pillar-box .p-icon { font-size: 24px; margin-bottom: 6px; display: inline-block; }
+    .pillar-box h4 { font-size: 15px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+    .pillar-box p { font-size: 13.2px; color: var(--muted); line-height: 1.55; margin-bottom: 4px; }
 
-    .pillar-box h4 {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 6px;
-    }
-
-    .pillar-box p {
-      font-size: 13.2px;
-      color: var(--muted);
-      line-height: 1.55;
-      margin-bottom: 4px;
-    }
-
-    /* ==================== ILLUSTRATION BANNER + TRAFFIC LIGHTS ==================== */
-    .visual-banner {
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      margin: 14px 0 16px;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
-      position: relative;
-    }
-
-    .visual-banner img {
-      width: 100%;
-      max-height: 250px;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-    }
-
+    /* ==================== VECTOR TRAFFIC LIGHT CARDS ==================== */
     .traffic-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
-      margin-bottom: 16px;
+      margin: 14px 0 16px;
     }
 
     @media (max-width: 860px) {
@@ -506,15 +445,21 @@
 
     .t-card {
       border-radius: 14px;
-      padding: 18px 20px;
+      padding: 20px;
       border: 1.5px solid var(--border);
       position: relative;
-      overflow: hidden;
     }
 
     .t-red { background: linear-gradient(180deg, #fef2f2 0%, #ffffff 100%); border-color: #fca5a5; }
     .t-amber { background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%); border-color: #fcd34d; }
     .t-green { background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%); border-color: #6ee7b7; }
+
+    .t-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
 
     .t-badge {
       display: inline-flex;
@@ -525,93 +470,102 @@
       font-size: 12.5px;
       font-weight: 800;
       color: #ffffff;
-      margin-bottom: 10px;
     }
     .t-red .t-badge { background: #dc2626; box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25); }
     .t-amber .t-badge { background: #d97706; box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25); }
     .t-green .t-badge { background: #059669; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25); }
 
+    .t-svg-orb {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .t-red .t-svg-orb { background: #fee2e2; color: #dc2626; }
+    .t-amber .t-svg-orb { background: #fef3c7; color: #d97706; }
+    .t-green .t-svg-orb { background: #d1fae5; color: #059669; }
+
     .t-card h4 { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
     .t-card p { font-size: 13.6px; color: var(--text); margin-bottom: 6px; line-height: 1.55; }
 
-    /* ==================== CO-STAR PILLS ==================== */
+    /* ==================== COLORFUL CO-STAR PILLS (FIXED SPECIFICITY!) ==================== */
     .costar-bar {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
-      gap: 8px;
-      margin: 12px 0 16px;
+      gap: 10px;
+      margin: 14px 0 18px;
     }
 
-    @media (max-width: 780px) {
+    @media (max-width: 820px) {
       .costar-bar { grid-template-columns: repeat(2, 1fr); }
     }
 
     .costar-item {
-      background: linear-gradient(135deg, #f8fafc, #f0fdfa);
-      border: 1px solid #99f6e4;
-      border-radius: 10px;
-      padding: 10px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 10px;
       text-align: center;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
     }
 
-    .costar-letter {
+    .costar-badge {
       display: inline-flex;
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: var(--teal-900);
-      color: #5eead4;
-      font-weight: 800;
-      font-size: 15px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      color: #ffffff !important;
+      font-weight: 900;
+      font-size: 16px;
       align-items: center;
       justify-content: center;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
     }
 
-    .costar-item div { font-size: 12px; font-weight: 700; color: var(--navy); }
-    .costar-item span { font-size: 11px; color: var(--subtle); }
+    .cb-c { background: linear-gradient(135deg, #2563eb, #3b82f6); }
+    .cb-o { background: linear-gradient(135deg, #0d9488, #14b8a6); }
+    .cb-s { background: linear-gradient(135deg, #7c3aed, #8b5cf6); }
+    .cb-t { background: linear-gradient(135deg, #ea580c, #f59e0b); }
+    .cb-a { background: linear-gradient(135deg, #e11d48, #f43f5e); }
+    .cb-r { background: linear-gradient(135deg, #059669, #10b981); }
 
-    /* ==================== PROMPT STUDIO CARDS ==================== */
+    .costar-label { font-size: 12.8px; font-weight: 800; color: var(--navy); margin-bottom: 2px; }
+    .costar-desc { font-size: 11.5px; color: var(--subtle); }
+
+    /* ==================== BRIGHT MODERN PROMPT CARDS ==================== */
     .prompt-card {
-      background: #0f172a;
-      color: #f1f5f9;
+      background: #ffffff;
       border-radius: 13px;
       overflow: hidden;
       margin: 14px 0;
-      border: 1px solid #334155;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
     }
 
     .prompt-top {
-      background: linear-gradient(90deg, #1e293b 0%, #0f3d3e 100%);
+      background: linear-gradient(90deg, #f0fdfa 0%, #eff6ff 100%);
       padding: 10px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      border-bottom: 1px solid #334155;
+      border-bottom: 1px solid #cbd5e1;
     }
 
-    .prompt-dots {
+    .prompt-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--teal-900);
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
-    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-    .dot.r { background: #fb7185; }
-    .dot.y { background: #fbbf24; }
-    .dot.g { background: #34d399; }
-
-    .prompt-title {
-      font-size: 13.8px;
-      font-weight: 700;
-      color: #5eead4;
-      margin-left: 6px;
-    }
-
     .copy-btn {
-      background: linear-gradient(135deg, #14b8a6, #0d9488);
+      background: linear-gradient(135deg, #0d9488, #0284c7);
       color: #ffffff;
       border: none;
       padding: 5px 13px;
@@ -624,21 +578,22 @@
       transition: filter 0.15s ease;
     }
 
-    .copy-btn:hover { filter: brightness(1.1); }
+    .copy-btn:hover { filter: brightness(1.08); }
 
     .prompt-body {
       padding: 14px 18px;
-      font-size: 13.5px;
-      line-height: 1.65;
+      font-size: 13.6px;
+      line-height: 1.66;
       white-space: pre-wrap;
-      color: #e2e8f0;
-      font-family: "Consolas", "Microsoft YaHei", monospace;
+      color: #1e293b;
+      background: #fafcff;
+      font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
     }
 
-    /* ==================== BENTO CARDS & TABLES ==================== */
+    /* ==================== BENTO CARDS & 5-STEP JOURNEY ==================== */
     .bento-5 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
       gap: 14px;
       margin: 14px 0;
     }
@@ -648,8 +603,6 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 16px;
-      position: relative;
-      transition: transform 0.15s ease;
     }
 
     .bento-num {
@@ -662,20 +615,22 @@
       margin-bottom: 6px;
     }
 
-    .bento-card h4 {
-      font-size: 14.8px;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 6px;
+    .bento-card h4 { font-size: 14.8px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+    .bento-card p { font-size: 13.2px; color: var(--muted); line-height: 1.55; }
+
+    .visual-banner {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin: 14px 0 16px;
+      background: #ffffff;
+    }
+    .visual-banner img {
+      width: 100%;
+      height: auto;
+      display: block;
     }
 
-    .bento-card p {
-      font-size: 13.2px;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-
-    /* 5-Step Student Journey */
     .journey-5 {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -699,7 +654,7 @@
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--teal-900), var(--teal-600));
+      background: linear-gradient(135deg, #0d9488, #2563eb);
       color: #ffffff;
       font-weight: 800;
       font-size: 16px;
@@ -717,7 +672,7 @@
     .table-wrap { overflow-x: auto; margin: 12px 0; border-radius: 10px; border: 1px solid var(--border); }
     table { width: 100%; border-collapse: collapse; font-size: 13.6px; }
     th, td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
-    th { background: var(--teal-900); color: #ffffff; font-weight: 700; }
+    th { background: var(--teal-800); color: #ffffff; font-weight: 700; }
     tr:last-child td { border-bottom: none; }
     tr:nth-child(even) td { background: #f8fafc; }
 
@@ -735,7 +690,6 @@
     .callout-teal { background: #f0fdfa; border: 1px solid #99f6e4; color: #134e4a; }
     .callout-blue { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; }
     .callout-amber { background: #fffbeb; border: 1px solid #fde68a; color: #78350f; }
-    .callout-red { background: #fef2f2; border: 1px solid #fecaca; color: #7f1d1d; }
 
     /* Tear-off Declaration Form */
     .form-box {
@@ -757,13 +711,13 @@
       position: fixed;
       bottom: 24px;
       right: 24px;
-      background: var(--teal-900);
+      background: var(--teal-800);
       color: #ffffff;
       padding: 11px 18px;
       border-radius: 10px;
       font-size: 13.5px;
       font-weight: 700;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.28);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
       opacity: 0;
       transform: translateY(10px);
       pointer-events: none;
@@ -785,48 +739,50 @@
       body { background: #ffffff; font-size: 10pt; }
       .sticky-bar, .copy-btn, .hero-actions, .toast { display: none !important; }
       .hero { padding: 20px 22px; border-radius: 10px; margin-bottom: 14px; }
-      .hero-inner { grid-template-columns: 1.25fr 0.75fr; gap: 18px; }
       .container { margin: 0; padding: 0; max-width: 100%; gap: 14px; }
       .chapter { display: block !important; box-shadow: none; padding: 16px 18px; }
-      .prompt-card { background: #f8fafc !important; border: 1px solid #cbd5e1 !important; box-shadow: none; }
-      .prompt-top { background: #e2e8f0 !important; border-bottom: 1px solid #cbd5e1 !important; }
-      .prompt-title { color: #0f3d3e !important; }
-      .prompt-body { color: #1e293b !important; }
       .prompt-card, .callout, .form-box, .survey-dashboard, .t-card, .bento-card, .j-card, tr { break-inside: avoid; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ==================== HERO COVER ==================== -->
+  <!-- ==================== CLEAN HERO COVER ==================== -->
   <header class="hero">
     <div class="hero-inner">
-      <div>
-        <div class="pill-row">
-          <span class="hero-pill">🇲🇾 适用独中 (UEC) · 华中 (SMJK) · 国中 (SMK)</span>
-          <span class="hero-pill gold">📜 依据 SPI KPM Bil. 2 Tahun 2026</span>
+      <div class="pill-row">
+        <span class="hero-pill">🇲🇾 适用独中 (UEC) · 华中 (SMJK) · 国中 (SMK)</span>
+        <span class="hero-pill gold">📜 依据马来西亚教育部 SPI KPM Bil. 2 Tahun 2026</span>
+      </div>
+      <h1>马来西亚中学 AI 辅助教与学完整使用手册</h1>
+      <p class="hero-sub">
+        教师备课评量实务 × 学生自主学习规范 × 家校协同引导双轨方案 —— 让 AI 成为启发思考的“脚手架”，而非替代独立思考的“代写机”。
+      </p>
+
+      <div class="hero-kpi-strip">
+        <div class="hero-kpi">
+          <div class="hero-kpi-num">91.4%</div>
+          <div class="hero-kpi-text"><strong>大马中学生已日常接触 AI</strong><br>强制禁用不可行，清晰规范是关键</div>
         </div>
-        <h1>马来西亚中学 AI 辅助教与学<br>完整使用手册</h1>
-        <p class="hero-sub">
-          教师备课评量实务 × 学生自主学习规范 × 家校协同引导双轨方案
-        </p>
-        <div class="hero-actions">
-          <button class="hero-btn primary" onclick="printAll()">🖨️ 一键打印 / 导出 A4 PDF 手册</button>
-          <a class="hero-btn ghost" href="poster.html" target="_blank" rel="noopener">🖼️ 打开 1 页式《教室墙贴 A4 海报》</a>
+        <div class="hero-kpi">
+          <div class="hero-kpi-num">88.6%</div>
+          <div class="hero-kpi-text"><strong>倾向参考修改或理解后自写</strong><br>善加引导即可转化为自主学习力</div>
         </div>
-        <div class="hero-meta">
-          <span><strong>版本：</strong>2026 / 2027 校本图文正式版</span>
-          <span><strong>衔接蓝图：</strong>RPM 2026–2035 · AI Temu AI (DELIMa 3.0)</span>
-          <span><strong>对象：</strong>行政、教师、中学生及家长</span>
+        <div class="hero-kpi">
+          <div class="hero-kpi-num">0.0%</div>
+          <div class="hero-kpi-text"><strong>认为单纯靠 AI 能直接提分</strong><br>闭卷大考唯有独立消化才能拿分</div>
         </div>
       </div>
 
-      <div class="hero-art-wrap">
-        <img src="assets/hero_ai_education.jpg" alt="AI 赋能思维与教育插画" />
-        <div class="hero-stat-float">
-          <span>🧠 <strong>大脑掌舵 · AI 护航</strong></span>
-          <span>调研真相：<strong>0%</strong> 靠照抄提高考分</span>
-        </div>
+      <div class="hero-actions">
+        <button class="hero-btn primary" onclick="printAll()">🖨️ 一键打印 / 导出 A4 PDF 手册</button>
+        <a class="hero-btn ghost" href="poster.html" target="_blank" rel="noopener">🖼️ 查看 1 页式《教室墙贴 A4 海报》</a>
+      </div>
+
+      <div class="hero-meta">
+        <span><strong>版本年度：</strong>2026 / 2027 校本正式版</span>
+        <span><strong>衔接蓝图：</strong>RPM 2026–2035 · AI Temu AI (DELIMa 3.0 / Cikgu ILMU)</span>
+        <span><strong>适用对象：</strong>中学行政、科任教师、中学生及家长</span>
       </div>
     </div>
   </header>
@@ -835,7 +791,7 @@
   <nav class="sticky-bar">
     <div class="sticky-inner">
       <div class="nav-tabs">
-        <button class="tab-btn active" onclick="filterChap('all', this)">📖 完整图文手册</button>
+        <button class="tab-btn active" onclick="filterChap('all', this)">📖 完整手册总览</button>
         <button class="tab-btn" onclick="filterChap('ch1', this)">🚦 第1章 政策与红绿灯</button>
         <button class="tab-btn" onclick="filterChap('ch2', this)">👨‍🏫 第2章 教师备课框架</button>
         <button class="tab-btn" onclick="filterChap('ch3', this)">🔍 第3章 识别与抗代写</button>
@@ -853,9 +809,9 @@
     <div class="preface-banner" id="preface">
       <div class="preface-icon">🧭</div>
       <div>
-        <strong style="color:var(--teal-900); font-size:15.5px;">编订缘起与核心立场：让 AI 成为“思维脚手架”，而非“代写机器”</strong>
+        <strong style="color:var(--teal-900); font-size:15.5px;">编订缘起与核心立场：大脑掌舵，AI 护航</strong>
         <p style="font-size:14px; color:var(--muted); margin-top:4px;">
-          根据《星洲日报·大都会·学海》（2026年12月23日）针对马来西亚 16–18 岁中学生的专题调研，超过九成学生日常会偶尔或有时依赖 AI，但<strong>零人（0%）认为单纯使用 AI 能直接提高考试成绩</strong>。结合马来西亚教育部《第2号专业通令：人工智能素养指南》（SPI KPM Bil. 2 Tahun 2026），本手册提供一套可视化、可直接落地的校园双轨规范。
+          根据《星洲日报·大都会·学海》（2026年12月23日）针对马来西亚 16–18 岁中学生的专题调研，超过九成学生日常会偶尔或有时依赖 AI，但<strong>零人（0%）认为单纯使用 AI 能直接提高考试成绩</strong>。结合马来西亚教育部《第2号专业通令：人工智能素养指南》（SPI KPM Bil. 2 Tahun 2026），本手册提供一套清晰、可直接落地的校园双轨规范。
         </p>
       </div>
     </div>
@@ -872,7 +828,6 @@
 
       <h3 class="sec-h3">1.1 马来西亚中学生 AI 使用现况可视化（N = 35，16–18 岁）</h3>
       <div class="survey-dashboard">
-        <!-- 3 Visual SVG Donut Ring Cards -->
         <div class="donut-row">
           <div class="donut-card">
             <svg class="donut-svg" viewBox="0 0 36 36">
@@ -961,13 +916,14 @@
       </div>
 
       <h3 class="sec-h3">1.3 校园作业“红绿灯”三色分级制度（全校统一视觉标识）</h3>
-      <div class="visual-banner">
-        <img src="assets/traffic_lights_visual.jpg" alt="校园 AI 红绿灯三色视觉标识" />
-      </div>
-
       <div class="traffic-3">
         <div class="t-card t-red">
-          <span class="t-badge">🔴 红灯 · 禁止 AI</span>
+          <div class="t-top">
+            <span class="t-badge">🔴 红灯 · 禁止 AI</span>
+            <div class="t-svg-orb">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+          </div>
           <h4>全程凭大脑独立完成</h4>
           <p><strong>适用场景：</strong>随堂测验、UEC / SPM 模拟考、基础听写演算、纯手绘技法练习。</p>
           <p><strong>操作边界：</strong>严禁开启任何生成式 AI、拍照解题或智能改写工具。</p>
@@ -975,7 +931,12 @@
         </div>
 
         <div class="t-card t-amber">
-          <span class="t-badge">🟡 黄灯 · 有限辅助</span>
+          <div class="t-top">
+            <span class="t-badge">🟡 黄灯 · 有限辅助</span>
+            <div class="t-svg-orb">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+          </div>
           <h4>AI 仅当“字典与私教”</h4>
           <p><strong>适用场景：</strong>常规三语作文、数理课后习题、历史/科学简答题、美术构思阶段。</p>
           <p><strong>操作边界：</strong>仅限查概念、找灵感、看例题拆解或语法体检；<strong>严禁直接生成成品提交</strong>。</p>
@@ -983,7 +944,12 @@
         </div>
 
         <div class="t-card t-green">
-          <span class="t-badge">🟢 绿灯 · 鼓励协作</span>
+          <div class="t-top">
+            <span class="t-badge">🟢 绿灯 · 鼓励协作</span>
+            <div class="t-svg-orb">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L15 8.5L22 9.3L17 14L18.2 21L12 17.7L5.8 21L7 14L2 9.3L9 8.5L12 2Z"/></svg>
+            </div>
+          </div>
           <h4>人机深度共创高阶项目</h4>
           <p><strong>适用场景：</strong>跨学科专题探究（PBL）、辩论备赛、编程网页调试、多媒体设计。</p>
           <p><strong>操作边界：</strong>允许深度协作，但须附上初稿、关键提示词记录与个人批判反思。</p>
@@ -1030,17 +996,41 @@
 
       <h3 class="sec-h3">2.2 教师专用结构化提问框架（CO-STAR + 防幻觉课纲自检）</h3>
       <div class="costar-bar">
-        <div class="costar-item"><div class="costar-letter">C</div><div>Context 情境</div><span>大马课纲与班情</span></div>
-        <div class="costar-item"><div class="costar-letter">O</div><div>Objective 目标</div><span>具体产出任务</span></div>
-        <div class="costar-item"><div class="costar-letter">S</div><div>Style 风格</div><span>学术/生活化教学</span></div>
-        <div class="costar-item"><div class="costar-letter">T</div><div>Tone 语气</div><span>温和启发引导</span></div>
-        <div class="costar-item"><div class="costar-letter">A</div><div>Audience 受众</div><span>学生年级与程度</span></div>
-        <div class="costar-item"><div class="costar-letter">R</div><div>Response 格式</div><span>表格/三语/评分点</span></div>
+        <div class="costar-item">
+          <span class="costar-badge cb-c">C</span>
+          <div class="costar-label">Context 情境</div>
+          <div class="costar-desc">大马课纲与班情</div>
+        </div>
+        <div class="costar-item">
+          <span class="costar-badge cb-o">O</span>
+          <div class="costar-label">Objective 目标</div>
+          <div class="costar-desc">具体产出任务</div>
+        </div>
+        <div class="costar-item">
+          <span class="costar-badge cb-s">S</span>
+          <div class="costar-label">Style 风格</div>
+          <div class="costar-desc">学术/生活化教学</div>
+        </div>
+        <div class="costar-item">
+          <span class="costar-badge cb-t">T</span>
+          <div class="costar-label">Tone 语气</div>
+          <div class="costar-desc">温和启发引导</div>
+        </div>
+        <div class="costar-item">
+          <span class="costar-badge cb-a">A</span>
+          <div class="costar-label">Audience 受众</div>
+          <div class="costar-desc">学生年级与程度</div>
+        </div>
+        <div class="costar-item">
+          <span class="costar-badge cb-r">R</span>
+          <div class="costar-label">Response 格式</div>
+          <div class="costar-desc">表格/三语/评分点</div>
+        </div>
       </div>
 
       <div class="prompt-card">
         <div class="prompt-top">
-          <div class="prompt-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="prompt-title">范例一：中学科学 / 数学分层练习设计（附三语术语与防幻觉约束）</span></div>
+          <span class="prompt-title">✨ 范例一：中学科学 / 数学分层练习设计（附三语术语与防幻觉约束）</span>
           <button class="copy-btn" onclick="copyText(this)">📋 一键复制</button>
         </div>
         <div class="prompt-body">【角色与情境】你是熟悉马来西亚中学（独中 UEC / 国中 KSSM）课纲的资深理科教师，任教对象为中四/高一程度不一的班级。
@@ -1051,7 +1041,7 @@
 
       <div class="prompt-card">
         <div class="prompt-top">
-          <div class="prompt-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="prompt-title">范例二：华文 / 国语（BM）/ 英语作文诊断支架（匿名批改辅助）</span></div>
+          <span class="prompt-title">📝 范例二：华文 / 国语（BM）/ 英语作文诊断支架（匿名批改辅助）</span>
           <button class="copy-btn" onclick="copyText(this)">📋 一键复制</button>
         </div>
         <div class="prompt-body">【角色】你是拥有 15 年经验的马来西亚中学（UEC / SPM）语文批改导师。
@@ -1065,7 +1055,7 @@
 
       <div class="prompt-card">
         <div class="prompt-top">
-          <div class="prompt-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="prompt-title">范例三：NotebookLM 紧扣学校课本 PDF 零超纲出题与评分标准</span></div>
+          <span class="prompt-title">📚 范例三：NotebookLM 紧扣学校课本 PDF 零超纲出题与评分标准</span>
           <button class="copy-btn" onclick="copyText(this)">📋 一键复制</button>
         </div>
         <div class="prompt-body">（先将本校课本章节 PDF 或复习讲义上传至 Google NotebookLM，再输入：）
@@ -1239,8 +1229,8 @@
       </p>
 
       <h3 class="sec-h3">5.1 中学生高效用 AI 五步法（思 — 问 — 辨 — 改 — 述）</h3>
-      <div class="visual-banner" style="background:#ffffff;">
-        <img src="assets/five_steps_journey.jpg" alt="中学生高效用 AI 五步思考路线图" style="max-height:230px;" />
+      <div class="visual-banner">
+        <img src="assets/five_steps_journey.jpg" alt="中学生高效用 AI 五步思考路线图" />
       </div>
 
       <div class="journey-5">
@@ -1275,7 +1265,7 @@
 
       <div class="prompt-card">
         <div class="prompt-top">
-          <div class="prompt-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="prompt-title">🧮 场景一：数理难题“苏格拉底式”分步引导（数学 / Add Math / 物理 / 化学 / 会计）</span></div>
+          <span class="prompt-title">🧮 场景一：数理难题“苏格拉底式”分步引导（数学 / Add Math / 物理 / 化学 / 会计）</span>
           <button class="copy-btn" onclick="copyText(this)">📋 一键复制</button>
         </div>
         <div class="prompt-body">我正在准备马来西亚中学（UEC 统考 / SPM），遇到这道题卡住了：[粘贴题目或上传题目图]。
@@ -1285,7 +1275,7 @@
 
       <div class="prompt-card">
         <div class="prompt-top">
-          <div class="prompt-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="prompt-title">📝 场景二：三语作文（华文作文 / BM Karangan / English Essay）润色不代写</span></div>
+          <span class="prompt-title">📝 场景二：三语作文（华文作文 / BM Karangan / English Essay）润色不代写</span>
           <button class="copy-btn" onclick="copyText(this)">📋 一键复制</button>
         </div>
         <div class="prompt-body">以下是我自己写的中学作文草稿：[粘贴草稿]。
@@ -1297,7 +1287,7 @@
 
       <div class="prompt-card">
         <div class="prompt-top">
-          <div class="prompt-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="prompt-title">📖 场景三：历史 / 地理 / 科学 / 道德教育考前主动回忆自测</span></div>
+          <span class="prompt-title">📖 场景三：历史 / 地理 / 科学 / 道德教育考前主动回忆自测</span>
           <button class="copy-btn" onclick="copyText(this)">📋 一键复制</button>
         </div>
         <div class="prompt-body">我刚温习完中学【科目】第 [X] 章《[课题名称]》（可配合上传笔记至 NotebookLM）。
@@ -1306,7 +1296,7 @@
 
       <div class="prompt-card">
         <div class="prompt-top">
-          <div class="prompt-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="prompt-title">🎯 场景四：错题本根因诊断与同类变式题巩固</span></div>
+          <span class="prompt-title">🎯 场景四：错题本根因诊断与同类变式题巩固</span>
           <button class="copy-btn" onclick="copyText(this)">📋 一键复制</button>
         </div>
         <div class="prompt-body">我在测验中做错了这道题：[粘贴题目与你的错误解法]，正确答案是：[标准答案]。
@@ -1315,7 +1305,7 @@
 
       <div class="prompt-card">
         <div class="prompt-top">
-          <div class="prompt-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="prompt-title">💻 场景五：Python / HTML 网页代码除错教练（电脑科与电脑资讯社适用）</span></div>
+          <span class="prompt-title">💻 场景五：Python / HTML 网页代码除错教练（电脑科与电脑资讯社适用）</span>
           <button class="copy-btn" onclick="copyText(this)">📋 一键复制</button>
         </div>
         <div class="prompt-body">我正在学习【Python / HTML 网页实作】，下面这段代码报错或运行结果不对：[粘贴代码与报错信息]。
@@ -1445,7 +1435,7 @@
   </main>
 
   <footer>
-    <strong>马来西亚中学 AI 辅助教与学完整使用手册（2027 师生双轨图文正式版）</strong><br>
+    <strong>马来西亚中学 AI 辅助教与学完整使用手册（2027 师生双轨正式版）</strong><br>
     校本推广与整理：亚罗士打新民独中 · 电脑资讯科 &amp; 电脑资讯社（YU SIR） ｜ Learn · Build · Ship
   </footer>
 
